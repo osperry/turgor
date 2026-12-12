@@ -3,16 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Turgor · soybean stress intelligence</title>
-<meta name="description" content="A soybean drought and heat stress index, built from satellite data and plant physiology, for those who finance and insure the crop.">
-<meta property="og:title" content="Turgor · soybean stress intelligence">
-<meta property="og:description" content="See the soybean loss before harvest.">
+<title>Turgor · free farm app with an AI agent</title>
+<meta name="description" content="Fields, satellite NDVI, rain, field notes, crop rotation and growth stage, for free. And an AI agent that runs farm management in the app and on WhatsApp.">
+<meta property="og:title" content="Turgor · free farm app with an AI agent">
+<meta property="og:description" content="Your whole farm on your phone.">
 <meta property="og:image" content="../assets/fields.jpg">
 <meta name="theme-color" content="#0A1810">
 <link rel="alternate" hreflang="pt-BR" href="https://osperry.github.io/turgor/">
 <link rel="alternate" hreflang="en" href="https://osperry.github.io/turgor/en/">
-<link rel="alternate" hreflang="es" href="https://osperry.github.io/turgor/es/">
-<link rel="alternate" hreflang="fr" href="https://osperry.github.io/turgor/fr/">
 <link rel="alternate" hreflang="x-default" href="https://osperry.github.io/turgor/">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,31 +63,31 @@ a{color:#C5E15C}a:hover{color:#FFFFFF}
 <div class="t-sweep" style="position: absolute; top: 0; bottom: 0; width: 2px; background: #C5E15C; box-shadow: 0 0 24px 6px rgba(197, 225, 92, 0.45); opacity: 0.7"></div>
 
 <header style="position: relative; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
-<img src="../assets/logo-hi-light.png" alt="Turgor, crop stress intelligence" style="height: 48px; width: auto; display: block">
+<img src="../assets/logo-hi-light.png" alt="Turgor" style="height: 48px; width: auto; display: block">
 <nav aria-label="Sections" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-weight: 500; font-size: 16px">
-<a href="#e-como" style="text-decoration: none; color: #F2F5EF; padding: 10px 0">How it works</a>
-<a href="#e-resultados" style="text-decoration: none; color: #F2F5EF; padding: 10px 0">Results</a>
-<a href="#e-clientes" style="text-decoration: none; color: #F2F5EF; padding: 10px 0">Who it's for</a>
-<a href="#e-piloto" style="text-decoration: none; color: #F2F5EF; padding: 10px 0">Pilot</a>
-<div role="group" aria-label="Language" style="display: flex; gap: 6px"><a href="../" lang="pt-BR" hreflang="pt-BR" aria-label="Português" style="text-decoration: none; min-width: 44px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 10px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; border: 1.5px solid #F2F5EF; color: #F2F5EF">PT</a><a href="../en/" lang="en" hreflang="en" aria-label="English" aria-current="page" style="text-decoration: none; min-width: 44px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 10px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; border: 1.5px solid #F2F5EF; background: #F2F5EF; color: #0A1810">EN</a><a href="../es/" lang="es" hreflang="es" aria-label="Español" style="text-decoration: none; min-width: 44px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 10px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; border: 1.5px solid #F2F5EF; color: #F2F5EF">ES</a><a href="../fr/" lang="fr" hreflang="fr" aria-label="Français" style="text-decoration: none; min-width: 44px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 10px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; border: 1.5px solid #F2F5EF; color: #F2F5EF">FR</a></div>
+<a href="#e-gratis" style="text-decoration: none; color: #F2F5EF; padding: 10px 0">Free</a><a href="#e-planos" style="text-decoration: none; color: #F2F5EF; padding: 10px 0">Plans</a><a href="#e-ciencia" style="text-decoration: none; color: #F2F5EF; padding: 10px 0">Science</a><a href="#e-clientes" style="text-decoration: none; color: #F2F5EF; padding: 10px 0">Who it is for</a><a class="t-btn" href="../app/?lang=en" style="text-decoration: none; background: #C5E15C; color: #0A1810; font-weight: 600; padding: 10px 18px; border-radius: 999px">Open the app</a>
+<div role="group" aria-label="Language" style="display: flex; gap: 6px"><a href="../" lang="pt-BR" hreflang="pt-BR" aria-label="Português" style="text-decoration: none; min-width: 44px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 10px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; border: 1.5px solid #F2F5EF; color: #F2F5EF">PT</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page" style="text-decoration: none; min-width: 44px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 10px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; border: 1.5px solid #F2F5EF; background: #F2F5EF; color: #0A1810">EN</a></div>
 </nav>
 </header>
 
-<div style="position: relative; flex: 1; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 140px 24px 64px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 56px 24px">
-<h1 style="flex: 999 1 620px; align-self: flex-end; margin: 0; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: clamp(46px, 6.6vw, 96px); line-height: 0.98; letter-spacing: -0.035em; color: #FFFFFF; max-width: 12ch; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45)">See the soybean loss before harvest.</h1>
-<div aria-hidden="true" style="flex: 1 1 180px"></div>
-<div style="flex: 0 0 auto; align-self: flex-end; display: flex; justify-content: flex-end">
-<a class="t-btn" href="#e-como" style="display: flex; align-items: center; gap: 12px; text-decoration: none; background: #C5E15C; color: #0A1810; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 999px; white-space: nowrap">See the index<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1810" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M6 13l6 6 6-6"></path></svg></a>
+<div style="position: relative; flex: 1; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 120px 24px 64px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px 24px">
+<div style="flex: 999 1 620px; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: clamp(46px, 6.6vw, 96px); line-height: 0.98; letter-spacing: -0.035em; color: #FFFFFF; max-width: 12ch; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45)">Your whole farm on your phone.</h1>
+<p style="margin: 0; font-size: clamp(19px, 1.7vw, 23px); color: #E3ECE5; max-width: 40ch; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5)">Fields, satellite, rain and a field notebook for free. Coming soon: an AI agent that runs farm management in the app and on WhatsApp.</p>
+</div>
+<div style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="t-btn" href="../app/?lang=en" style="display: flex; align-items: center; gap: 12px; text-decoration: none; background: #C5E15C; color: #0A1810; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 999px; white-space: nowrap">Open the free app<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1810" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<a class="t-btn" href="#e-gratis" style="display: flex; align-items: center; text-decoration: none; border: 1.5px solid #F2F5EF; color: #F2F5EF; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 999px; white-space: nowrap; background: rgba(10, 24, 16, 0.4)">See how it works</a>
 </div>
 </div>
 </section>
 
-<section aria-label="Public data" style="border-top: 1px solid #23402D; border-bottom: 1px solid #23402D; background: #0D1E14; display: flex; align-items: center; overflow: hidden">
-<span style="flex: none; padding: 22px 24px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A9BBAE; background: #0D1E14; position: relative; z-index: 1; border-right: 1px solid #23402D">Public data</span>
+<section aria-label="Open data" style="border-top: 1px solid #23402D; border-bottom: 1px solid #23402D; background: #0D1E14; display: flex; align-items: center; overflow: hidden">
+<span style="flex: none; padding: 22px 24px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A9BBAE; background: #0D1E14; position: relative; z-index: 1; border-right: 1px solid #23402D">Open data and crops</span>
 <div style="overflow: hidden; flex: 1; min-width: 0">
 <div class="t-marquee" style="display: flex; width: max-content; gap: 56px; padding: 22px 28px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 22px; color: #D7E2DA; white-space: nowrap">
-<span>MODIS</span><span style="color: #C5E15C">/</span><span>Sentinel-2</span><span style="color: #C5E15C">/</span><span>NASA POWER</span><span style="color: #C5E15C">/</span><span>IBGE · PAM</span><span style="color: #C5E15C">/</span><span>Emater-RS</span><span style="color: #C5E15C">/</span><span>Rio Grande do Sul</span><span style="color: #C5E15C">/</span><span>Paraná</span><span style="color: #C5E15C">/</span>
-<span>MODIS</span><span style="color: #C5E15C">/</span><span>Sentinel-2</span><span style="color: #C5E15C">/</span><span>NASA POWER</span><span style="color: #C5E15C">/</span><span>IBGE · PAM</span><span style="color: #C5E15C">/</span><span>Emater-RS</span><span style="color: #C5E15C">/</span><span>Rio Grande do Sul</span><span style="color: #C5E15C">/</span><span>Paraná</span><span style="color: #C5E15C">/</span>
+<span>Sentinel-2</span><span style="color: #C5E15C">/</span><span>Open-Meteo</span><span style="color: #C5E15C">/</span><span>NASA POWER</span><span style="color: #C5E15C">/</span><span>MODIS</span><span style="color: #C5E15C">/</span><span>IBGE</span><span style="color: #C5E15C">/</span><span>Soybean</span><span style="color: #C5E15C">/</span><span>Corn</span><span style="color: #C5E15C">/</span><span>Wheat</span><span style="color: #C5E15C">/</span><span>Beans</span><span style="color: #C5E15C">/</span><span>Rice</span><span style="color: #C5E15C">/</span><span>Coffee</span><span style="color: #C5E15C">/</span><span>Sugarcane</span><span style="color: #C5E15C">/</span><span>Pasture</span><span style="color: #C5E15C">/</span>
+<span>Sentinel-2</span><span style="color: #C5E15C">/</span><span>Open-Meteo</span><span style="color: #C5E15C">/</span><span>NASA POWER</span><span style="color: #C5E15C">/</span><span>MODIS</span><span style="color: #C5E15C">/</span><span>IBGE</span><span style="color: #C5E15C">/</span><span>Soybean</span><span style="color: #C5E15C">/</span><span>Corn</span><span style="color: #C5E15C">/</span><span>Wheat</span><span style="color: #C5E15C">/</span><span>Beans</span><span style="color: #C5E15C">/</span><span>Rice</span><span style="color: #C5E15C">/</span><span>Coffee</span><span style="color: #C5E15C">/</span><span>Sugarcane</span><span style="color: #C5E15C">/</span><span>Pasture</span><span style="color: #C5E15C">/</span>
 </div>
 </div>
 </section>
@@ -98,60 +96,113 @@ a{color:#C5E15C}a:hover{color:#FFFFFF}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; border-top: 1px solid #23402D">
 
 <div class="t-reveal" style="padding: 32px 28px 32px 0; display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid #23402D">
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C5E15C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
-<span style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(52px, 5vw, 72px); line-height: 1">17,342</span>
-<span style="color: #A9BBAE; font-size: 17px">municipal harvests validated in Rio Grande do Sul and Paraná, 2001 to 2023</span>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C5E15C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+<span style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(44px, 4.4vw, 64px); line-height: 1">$0</span>
+<span style="color: #A9BBAE; font-size: 17px">to map fields, see satellite and rain, and take field notes</span>
 </div>
-
-<div class="t-reveal" style="padding: 32px 28px 32px 0; display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid #23402D">
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C5E15C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="1.5"></circle><circle cx="10" cy="13" r="1.5"></circle><circle cx="14" cy="10" r="1.5"></circle><circle cx="18" cy="6" r="1.5"></circle><path d="M4 20L20 4"></path></svg>
-<span style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(52px, 5vw, 72px); line-height: 1">0.88</span>
-<span style="color: #A9BBAE; font-size: 17px">correlation with state yield, against 0.68 for a rainfall index</span>
-</div>
-
-<div class="t-reveal" style="padding: 32px 28px 32px 0; display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid #23402D">
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C5E15C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V11"></path><path d="M12 11C12 6 8 3 4 3c0 5 3 8 8 8z"></path><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7z"></path></svg>
-<span style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(52px, 5vw, 72px); line-height: 1">3×</span>
-<span style="color: #A9BBAE; font-size: 17px">the weight given to stress at flowering and grain fill</span>
-</div>
-
 <div class="t-reveal" style="padding: 32px 28px 32px 0; display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid #23402D">
 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C5E15C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8"></rect><rect x="13" y="3" width="8" height="8"></rect><rect x="3" y="13" width="8" height="8"></rect><rect x="13" y="13" width="8" height="8"></rect></svg>
-<span style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(52px, 5vw, 72px); line-height: 1">12–61%</span>
-<span style="color: #A9BBAE; font-size: 17px">loss gap between neighbouring fields in the 2021/22 drought</span>
+<span style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(44px, 4.4vw, 64px); line-height: 1">10 m</span>
+<span style="color: #A9BBAE; font-size: 17px">NDVI resolution from Sentinel-2, with a new image every few days</span>
 </div>
-
+<div class="t-reveal" style="padding: 32px 28px 32px 0; display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid #23402D">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C5E15C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V11"></path><path d="M12 11C12 6 8 3 4 3c0 5 3 8 8 8z"></path><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7z"></path></svg>
+<span style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(44px, 4.4vw, 64px); line-height: 1">12 crops</span>
+<span style="color: #A9BBAE; font-size: 17px">in the rotation, with estimated growth stage for grains</span>
+</div>
+<div class="t-reveal" style="padding: 32px 28px 32px 0; display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid #23402D">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C5E15C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
+<span style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(44px, 4.4vw, 64px); line-height: 1">12–61%</span>
+<span style="color: #A9BBAE; font-size: 17px">loss between neighbouring fields in the same drought, Rio Grande do Sul, 2021/22</span>
+</div>
 </div>
 </section>
 
 <section style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 120px; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
 <svg class="t-reveal" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" style="flex: none"><path d="M20 110 L60 10 L76 10 L36 110 Z" fill="#C5E15C"></path><path d="M60 110 L100 10 L116 10 L76 110 Z" fill="#3E9A5C"></path></svg>
 <div class="t-reveal" style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 28px">
-<p style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(30px, 3.8vw, 52px); line-height: 1.12; letter-spacing: -0.015em">In 2021/22, soybean yield in Rio Grande do Sul fell 43% below trend. Those who financed the crop found out at harvest.</p>
-<p style="margin: 0; font-size: 19px; color: #A9BBAE; max-width: 52ch">Meanwhile, subsidised crop insurance shrank from 14 million insured hectares in 2021 to 3.2 million in 2025. The risk now sits with cooperatives, input resellers and banks.</p>
+<p style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(30px, 3.8vw, 52px); line-height: 1.12; letter-spacing: -0.015em">In the same drought, one field loses 12% and the next one loses 61%.</p>
+<p style="margin: 0; font-size: 19px; color: #A9BBAE; max-width: 52ch">The county average hides that. Whoever follows each field sees the problem in time to act.</p>
 </div>
 </section>
 
-<section id="e-como" style="background: #F2F5EF; color: #0A1810">
+<section id="e-gratis" style="background: #F2F5EF; color: #0A1810">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 48px">
+<div class="t-reveal" style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #2F7D4F">Free plan</span>
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.02em; max-width: 18ch">The basics for every field, free.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+
+<article class="t-reveal" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; border: 1px solid #D9E2D6">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0A1810; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5E15C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg></span>
+<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 23px; line-height: 1.2">Automatic field boundaries</h3>
+<p style="margin: 0; color: #4A5A4F; font-size: 17px">Tap the middle of a field and Turgor finds its edge on the clearest Sentinel-2 image. Or draw the corners by hand.</p>
+</article>
+<article class="t-reveal" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; border: 1px solid #D9E2D6">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0A1810; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5E15C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"></path></svg></span>
+<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 23px; line-height: 1.2">Satellite NDVI with history</h3>
+<p style="margin: 0; color: #4A5A4F; font-size: 17px">A 12-month curve for each field and the cloud-free NDVI map for any date.</p>
+</article>
+<article class="t-reveal" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; border: 1px solid #D9E2D6">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0A1810; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5E15C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16a4 4 0 1 1 .5-8A6 6 0 0 1 19 10a3 3 0 0 1 0 6zM9 19l-1 2M13 19l-1 2M17 19l-1 2"></path></svg></span>
+<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 23px; line-height: 1.2">Rain and forecast per field</h3>
+<p style="margin: 0; color: #4A5A4F; font-size: 17px">Rain for the last 7 and 30 days, a 7-day forecast and temperature at the centre of each field.</p>
+</article>
+<article class="t-reveal" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; border: 1px solid #D9E2D6">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0A1810; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5E15C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg></span>
+<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 23px; line-height: 1.2">Notes with photo and location</h3>
+<p style="margin: 0; color: #4A5A4F; font-size: 17px">Saw pests, gaps or spots? Take a photo. The note sits on the map point and in the right field.</p>
+</article>
+<article class="t-reveal" style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; border: 1px solid #D9E2D6">
+<span style="width: 52px; height: 52px; border-radius: 16px; background: #0A1810; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C5E15C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V11M12 11C12 6 8 3 4 3c0 5 3 8 8 8zM12 14c0-4 3-7 8-7 0 4-3 7-8 7z"></path></svg></span>
+<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 23px; line-height: 1.2">Rotation and growth stage</h3>
+<p style="margin: 0; color: #4A5A4F; font-size: 17px">Crop history by season, days after sowing, degree days, season rain and a warning in the critical phase.</p>
+</article>
+</div>
+<div class="t-reveal" style="background: #0A1810; color: #F2F5EF; border-radius: 28px; padding: 32px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px">
+<p style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; max-width: 36ch">No sign-up. Your data stays on your device, and you can download a copy any time.</p>
+<a class="t-btn" href="../app/?lang=en" style="display: flex; align-items: center; gap: 12px; text-decoration: none; background: #C5E15C; color: #0A1810; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 999px; white-space: nowrap">Open the free app<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1810" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</section>
+
+<section id="e-planos" style="max-width: 1280px; margin: 0 auto; padding: 128px 24px 112px; display: flex; flex-direction: column; gap: 48px">
+<h2 class="t-reveal" style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.03em; max-width: 18ch">Start free. Grow with the agent.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+
+<article class="t-reveal" style="flex: 1 1 300px; background: #C5E15C; color: #0A1810; border: 1px solid #23402D; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 30px">Free</h3><span style="border: 1.5px solid #0A1810; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600">Now</span></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 17px; color: #0A1810"><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1810" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Automatic or hand-drawn fields</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1810" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Sentinel-2 NDVI with history</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1810" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Rain and forecast per field</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1810" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Notes with photo and GPS</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1810" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Rotation and growth stage</span></li></ul>
+<a class="t-btn" href="../app/?lang=en" style="margin-top: auto; align-self: flex-start; text-decoration: none; background: #0A1810; color: #F2F5EF; font-weight: 600; padding: 14px 22px; border-radius: 999px">Open the free app</a>
+</article>
+<article class="t-reveal" style="flex: 1 1 300px; background: #0D1E14; color: #F2F5EF; border: 1px solid #23402D; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 30px">Pro</h3><span style="border: 1.5px solid #F2F5EF; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600">Coming soon</span></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 17px; color: #F2F5EF"><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Variable-rate maps</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Management zones and soil sampling</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Multi-year history and soil moisture</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Machinery files and integrations</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Team and multiple users</span></li></ul>
+
+</article>
+<article class="t-reveal" style="flex: 1 1 300px; background: #0D1E14; color: #F2F5EF; border: 1px solid #23402D; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 30px">Turgor Agent</h3><span style="border: 1.5px solid #F2F5EF; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600">Coming soon</span></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 17px; color: #F2F5EF"><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>In the app and on WhatsApp, by voice</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Logs field work, stock and cost per field</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Warns on its own: weather, critical phase, withholding periods, deadlines</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Quotes, sales and contact with buyers</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg><span>Daily farm summary</span></li></ul>
+
+</article>
+</div>
+<p class="t-reveal" style="margin: 0; color: #C9D6CC; font-size: 19px; max-width: 60ch">For co-ops and input dealers: the same agent under your own brand, to serve your growers.</p>
+</section>
+
+<section id="e-ciencia" style="background: #F2F5EF; color: #0A1810">
 <div style="max-width: 1280px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 56px">
-<h2 class="t-reveal" style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.02em; max-width: 16ch">The stress that matters is the stress that hits at flowering.</h2>
-
+<h2 class="t-reveal" style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.02em; max-width: 16ch">Behind the alerts, plant physiology.</h2>
 <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px">
-
 <article class="t-reveal" style="flex: 1 1 340px; background: #FFFFFF; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 24px; border: 1px solid #D9E2D6">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
 <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #2F7D4F">Satellite</span>
 <span style="background: #E4EFE6; color: #1C5A3A; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600">MODIS · Sentinel-2</span>
 </div>
-<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.15">Reads each field's crop calendar</h3>
-<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-left: 2px solid #B9D8C1; margin-left: 15px">
-<li style="display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-left: -17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1C5A3A; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">1</span><span style="font-weight: 500">Emergence</span></li>
-<li style="display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-left: -17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1C5A3A; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">2</span><span style="font-weight: 500">Flowering</span></li>
-<li style="display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-left: -17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1C5A3A; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">3</span><span style="font-weight: 500">Grain fill</span></li>
-</ol>
-<p style="margin: 0; color: #4A5A4F; font-size: 17px">Dates come from each season's NDVI curve, not from a fixed calendar.</p>
+<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.15">Reads each field’s calendar</h3>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-left: 2px solid #B9D8C1; margin-left: 15px"><li style="display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-left: -17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1C5A3A; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">1</span><span style="font-weight: 500">Emergence</span></li><li style="display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-left: -17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1C5A3A; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">2</span><span style="font-weight: 500">Flowering</span></li><li style="display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-left: -17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1C5A3A; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">3</span><span style="font-weight: 500">Grain fill</span></li></ol>
+<p style="margin: 0; color: #4A5A4F; font-size: 17px">Dates come from each season’s NDVI curve, not a fixed calendar.</p>
 </article>
-
 <div class="t-reveal" style="flex: 0 1 180px; display: flex; align-items: center; justify-content: center; padding: 16px 0">
 <div style="position: relative; width: 168px; height: 168px; border-radius: 50%; background: #0A1810; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center">
 <span class="t-pulse" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #3E9A5C"></span>
@@ -160,32 +211,25 @@ a{color:#C5E15C}a:hover{color:#FFFFFF}
 <span style="font-size: 12px; color: #B9C9BD; line-height: 1.2; padding: 0 18px">flowering and grain fill</span>
 </div>
 </div>
-
 <article class="t-reveal" style="flex: 1 1 340px; background: #FFFFFF; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 24px; border: 1px solid #D9E2D6">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
 <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #2B6FB8">Daily weather</span>
-<span style="background: #E3EDF8; color: #1F5A96; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600">NASA POWER</span>
+<span style="background: #E3EDF8; color: #1F5A96; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600">NASA POWER · Open-Meteo</span>
 </div>
 <h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.15">Measures stress within each stage</h3>
-<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-left: 2px solid #B7CDE8; margin-left: 15px">
-<li style="display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-left: -17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1F5A96; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">1</span><span style="font-weight: 500">Water deficit</span></li>
-<li style="display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-left: -17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1F5A96; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">2</span><span style="font-weight: 500">Extreme heat</span></li>
-<li style="display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-left: -17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1F5A96; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">3</span><span style="font-weight: 500">Dry air</span></li>
-</ol>
-<p style="margin: 0; color: #4A5A4F; font-size: 17px">Heat with water available counts for little. Heat in a drought counts for a lot.</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-left: 2px solid #B7CDE8; margin-left: 15px"><li style="display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-left: -17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1F5A96; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">1</span><span style="font-weight: 500">Water deficit</span></li><li style="display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-left: -17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1F5A96; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">2</span><span style="font-weight: 500">Extreme heat</span></li><li style="display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-left: -17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1F5A96; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">3</span><span style="font-weight: 500">Dry air</span></li></ol>
+<p style="margin: 0; color: #4A5A4F; font-size: 17px">Heat with water available counts little. Heat in a drought counts a lot.</p>
 </article>
-
 </div>
-
 <div class="t-reveal" style="background: #0A1810; color: #F2F5EF; border-radius: 28px; padding: 36px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px">
-<p style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.25; max-width: 30ch">Risk score and estimated loss, per municipality and per field.</p>
-<span style="font-size: 16px; color: #A9BBAE">Web dashboard or API · no sensors · no field visits</span>
+<p style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.25; max-width: 32ch">Soybean was the first crop validated. Other crops will be tested with the same method.</p>
+<span style="font-size: 16px; color: #A9BBAE">No sensors · no field visits</span>
 </div>
 </div>
 </section>
 
 <section id="e-resultados" style="max-width: 1280px; margin: 0 auto; padding: 128px 24px 112px; display: flex; flex-direction: column; gap: 48px">
-<h2 class="t-reveal" style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.03em">Rain is not loss.</h2>
+<h2 class="t-reveal" style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.03em">First validation: soybean.</h2>
 <div class="t-reveal" style="overflow-x: auto">
 <table style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 18px">
 <thead>
@@ -200,18 +244,15 @@ a{color:#C5E15C}a:hover{color:#FFFFFF}
 <th scope="row" style="text-align: left; font-weight: 500; padding: 22px 16px 22px 0">Correlation with state yield</th>
 <td style="text-align: right; padding: 22px 16px; font-family: 'Big Shoulders Display', 'Outfit', sans-serif; font-weight: 800; font-size: 40px; color: #A9BBAE">0.68</td>
 <td style="text-align: right; padding: 22px 0 22px 16px; font-family: 'Big Shoulders Display', 'Outfit', sans-serif; font-weight: 800; font-size: 40px; color: #FFFFFF">0.88</td>
-</tr>
-<tr style="border-bottom: 1px solid #23402D">
-<th scope="row" style="text-align: left; font-weight: 500; padding: 22px 16px 22px 0">Detection of losses above 10% per municipality (AUC)</th>
+</tr><tr style="border-bottom: 1px solid #23402D">
+<th scope="row" style="text-align: left; font-weight: 500; padding: 22px 16px 22px 0">Detection of losses above 10% by municipality (AUC)</th>
 <td style="text-align: right; padding: 22px 16px; font-family: 'Big Shoulders Display', 'Outfit', sans-serif; font-weight: 800; font-size: 40px; color: #A9BBAE">0.78</td>
 <td style="text-align: right; padding: 22px 0 22px 16px; font-family: 'Big Shoulders Display', 'Outfit', sans-serif; font-weight: 800; font-size: 40px; color: #FFFFFF">0.83</td>
-</tr>
-<tr style="border-bottom: 1px solid #23402D">
-<th scope="row" style="text-align: left; font-weight: 500; padding: 22px 16px 22px 0">Real losses missed, used as an insurance trigger (RS + PR)</th>
+</tr><tr style="border-bottom: 1px solid #23402D">
+<th scope="row" style="text-align: left; font-weight: 500; padding: 22px 16px 22px 0">Real losses missed (RS + PR)</th>
 <td style="text-align: right; padding: 22px 16px; font-family: 'Big Shoulders Display', 'Outfit', sans-serif; font-weight: 800; font-size: 40px; color: #A9BBAE">44%</td>
 <td style="text-align: right; padding: 22px 0 22px 16px; font-family: 'Big Shoulders Display', 'Outfit', sans-serif; font-weight: 800; font-size: 40px; color: #FFFFFF">37%</td>
-</tr>
-<tr style="border-bottom: 8px solid #F2F5EF">
+</tr><tr style="border-bottom: 8px solid #F2F5EF">
 <th scope="row" style="text-align: left; font-weight: 500; padding: 22px 16px 22px 0">Real losses missed in Paraná</th>
 <td style="text-align: right; padding: 22px 16px; font-family: 'Big Shoulders Display', 'Outfit', sans-serif; font-weight: 800; font-size: 40px; color: #A9BBAE">60%</td>
 <td style="text-align: right; padding: 22px 0 22px 16px; font-family: 'Big Shoulders Display', 'Outfit', sans-serif; font-weight: 800; font-size: 40px; color: #FFFFFF">46%</td>
@@ -221,21 +262,21 @@ a{color:#C5E15C}a:hover{color:#FFFFFF}
 </div>
 <figure class="t-reveal" style="margin: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="background: #FFFFFF; border-radius: 24px; padding: clamp(12px, 2vw, 28px)">
-<img src="../assets/fig-validation-en.png" alt="Bar charts: correlation with state yield and real losses missed, by index, for Rio Grande do Sul, Paraná and both states. The full Turgor index has the highest correlation and the fewest missed losses." style="width: 100%; height: auto; display: block">
+<img src="../assets/fig-validation-en.png" alt="Bar charts: correlation with state yield and real losses missed, by index, in Rio Grande do Sul, Paraná and both states. The full Turgor index has the highest correlation and the fewest missed losses." style="width: 100%; height: auto; display: block">
 </div>
-<figcaption style="font-size: 16px; color: #A9BBAE">17,342 municipal harvests in Rio Grande do Sul and Paraná, compared with IBGE yield data. The weights come from soybean physiology, not from fitting the data.</figcaption>
+<figcaption style="font-size: 16px; color: #A9BBAE">17,342 municipal soybean seasons in Rio Grande do Sul and Paraná compared with IBGE yields. The weights come from plant physiology, not fitted to the data.</figcaption>
 </figure>
 </section>
 
 <section id="e-lavoura" style="background: #06100A; border-top: 1px solid #23402D; border-bottom: 1px solid #23402D">
 <div style="max-width: 1280px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 48px">
 <div class="t-reveal" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
-<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.02em; max-width: 14ch">A municipality is not a field.</h2>
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.02em; max-width: 14ch">A county is not a field.</h2>
 <p style="margin: 0; color: #A9BBAE">Drag the line.</p>
 </div>
 
 <div class="t-reveal" style="position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 1600 / 933; border: 1px solid #23402D; background: #06100A">
-<img src="../assets/compare-natural.jpg" alt="Illustrative aerial image of soybean fields" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<img src="../assets/compare-natural.jpg" alt="Illustrative aerial image of fields" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
 <img src="../assets/stress-map.jpg" alt="Illustrative stress map of the same fields, from green to orange" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; clip-path: inset(0 0 0 var(--pos, 50%))">
 <div style="position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; margin-left: -1px; background: #F2F5EF; box-shadow: 0 0 16px rgba(0, 0, 0, 0.5); pointer-events: none"></div>
 <div style="position: absolute; top: 50%; left: var(--pos, 50%); width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #F2F5EF; color: #0A1810; display: flex; align-items: center; justify-content: center; pointer-events: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35)">
@@ -257,61 +298,57 @@ a{color:#C5E15C}a:hover{color:#FFFFFF}
 
 <figure class="t-reveal" style="margin: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="background: #FFFFFF; border-radius: 24px; padding: clamp(12px, 2vw, 28px)">
-<img src="../assets/fig-ndvi-piloto.png" alt="NDVI curves for five plots per municipality in Dom Pedrito, Cruz Alta and Tupanciretã: the 2020/21 season in grey and the 2021/22 drought in orange. Drought damage varies from field to field." style="width: 100%; height: auto; display: block">
+<img src="../assets/fig-ndvi-piloto.png" alt="NDVI curves of five plots per municipality in Dom Pedrito, Cruz Alta and Tupanciretã: 2020/21 season in grey and the 2021/22 drought in orange. Drought damage varies from field to field." style="width: 100%; height: auto; display: block">
 </div>
-<figcaption style="font-size: 16px; color: #A9BBAE">Sentinel-2 pilot: 15 plots of about 35 ha in three municipalities of Rio Grande do Sul. In the 2021/22 drought, neighbouring fields lost between 12% and 61%. A municipal index cannot see that difference. Chart labels in Portuguese.</figcaption>
+<figcaption style="font-size: 16px; color: #A9BBAE">Sentinel-2 pilot: 15 plots of about 35 ha in three municipalities of Rio Grande do Sul. In the 2021/22 drought, neighbouring fields lost between 12% and 61%.</figcaption>
 </figure>
 </div>
 </section>
 
 <section id="e-clientes" style="max-width: 1280px; margin: 0 auto; padding: 128px 24px 112px; display: flex; flex-direction: column; gap: 56px">
-<h2 class="t-reveal" style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.03em">Who pays for the drought</h2>
+<h2 class="t-reveal" style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.03em">Who it is for</h2>
 <div style="display: flex; flex-direction: column; border-bottom: 8px solid #F2F5EF">
 
 <article class="t-feat" style="border-top: 8px solid #F2F5EF">
 <h3 style="margin: 0">
 <button type="button" aria-expanded="false" aria-controls="feat-1" style="width: 100%; background: none; border: 0; margin: 0; color: #F2F5EF; cursor: pointer; text-align: left; padding: 28px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; font: inherit">
 <span class="t-num" style="flex: 0 0 clamp(110px, 14vw, 200px); font-family: 'Big Shoulders Display', 'Outfit', sans-serif; font-weight: 800; font-size: clamp(84px, 11vw, 160px); line-height: 0.8; color: #4E7A5C">01</span>
-<span style="flex: 1 1 300px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em">Farm and credit cooperatives</span>
+<span style="flex: 1 1 300px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em">Growers</span>
 <span class="t-plus" aria-hidden="true" style="flex: none; width: 52px; height: 52px; border: 2px solid #F2F5EF; border-radius: 50%; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>
 </button>
 </h3>
-<div id="feat-1" class="t-desc"><div><p style="margin: 0; padding: 0 0 40px clamp(0px, calc(14vw + 40px), 240px); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.45; color: #C9D6CC; max-width: 46ch">Scores and alerts during the season for those who approve input loans and barter deals. The loss shows up in time to renegotiate or set aside provisions.</p></div></div>
+<div id="feat-1" class="t-desc"><div><p style="margin: 0; padding: 0 0 40px clamp(0px, calc(14vw + 40px), 240px); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.45; color: #C9D6CC; max-width: 46ch">The free app to map, follow and take notes on every field. The agent, when it arrives, handles the paperwork and the numbers.</p></div></div>
 </article>
-
 <article class="t-feat" style="border-top: 8px solid #F2F5EF">
 <h3 style="margin: 0">
 <button type="button" aria-expanded="false" aria-controls="feat-2" style="width: 100%; background: none; border: 0; margin: 0; color: #F2F5EF; cursor: pointer; text-align: left; padding: 28px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; font: inherit">
 <span class="t-num" style="flex: 0 0 clamp(110px, 14vw, 200px); font-family: 'Big Shoulders Display', 'Outfit', sans-serif; font-weight: 800; font-size: clamp(84px, 11vw, 160px); line-height: 0.8; color: #4E7A5C">02</span>
-<span style="flex: 1 1 300px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em">Input resellers</span>
+<span style="flex: 1 1 300px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em">Agronomists and consultants</span>
 <span class="t-plus" aria-hidden="true" style="flex: none; width: 52px; height: 52px; border: 2px solid #F2F5EF; border-radius: 50%; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>
 </button>
 </h3>
-<div id="feat-2" class="t-desc"><div><p style="margin: 0; padding: 0 0 40px clamp(0px, calc(14vw + 40px), 240px); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.45; color: #C9D6CC; max-width: 46ch">Those who finance growers see the risk on every field in the book, not just the municipal average.</p></div></div>
+<div id="feat-2" class="t-desc"><div><p style="margin: 0; padding: 0 0 40px clamp(0px, calc(14vw + 40px), 240px); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.45; color: #C9D6CC; max-width: 46ch">Many clients on one map, with NDVI, rain and field notes for every visit.</p></div></div>
 </article>
-
 <article class="t-feat" style="border-top: 8px solid #F2F5EF">
 <h3 style="margin: 0">
 <button type="button" aria-expanded="false" aria-controls="feat-3" style="width: 100%; background: none; border: 0; margin: 0; color: #F2F5EF; cursor: pointer; text-align: left; padding: 28px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; font: inherit">
 <span class="t-num" style="flex: 0 0 clamp(110px, 14vw, 200px); font-family: 'Big Shoulders Display', 'Outfit', sans-serif; font-weight: 800; font-size: clamp(84px, 11vw, 160px); line-height: 0.8; color: #4E7A5C">03</span>
-<span style="flex: 1 1 300px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em">Insurers and insurtechs</span>
+<span style="flex: 1 1 300px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em">Co-ops and input dealers</span>
 <span class="t-plus" aria-hidden="true" style="flex: none; width: 52px; height: 52px; border: 2px solid #F2F5EF; border-radius: 50%; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>
 </button>
 </h3>
-<div id="feat-3" class="t-desc"><div><p style="margin: 0; padding: 0 0 40px clamp(0px, calc(14vw + 40px), 240px); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.45; color: #C9D6CC; max-width: 46ch">The index as a parametric insurance trigger. It pays out when the crop loses yield, not just when rainfall is low.</p></div></div>
+<div id="feat-3" class="t-desc"><div><p style="margin: 0; padding: 0 0 40px clamp(0px, calc(14vw + 40px), 240px); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.45; color: #C9D6CC; max-width: 46ch">The AI agent under your brand, on your growers’ WhatsApp, to advise and sell better.</p></div></div>
 </article>
-
 <article class="t-feat" style="border-top: 8px solid #F2F5EF">
 <h3 style="margin: 0">
 <button type="button" aria-expanded="false" aria-controls="feat-4" style="width: 100%; background: none; border: 0; margin: 0; color: #F2F5EF; cursor: pointer; text-align: left; padding: 28px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; font: inherit">
 <span class="t-num" style="flex: 0 0 clamp(110px, 14vw, 200px); font-family: 'Big Shoulders Display', 'Outfit', sans-serif; font-weight: 800; font-size: clamp(84px, 11vw, 160px); line-height: 0.8; color: #4E7A5C">04</span>
-<span style="flex: 1 1 300px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em">Banks with farm lending</span>
+<span style="flex: 1 1 300px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em">Food companies and supply chains</span>
 <span class="t-plus" aria-hidden="true" style="flex: none; width: 52px; height: 52px; border: 2px solid #F2F5EF; border-radius: 50%; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2F5EF" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>
 </button>
 </h3>
-<div id="feat-4" class="t-desc"><div><p style="margin: 0; padding: 0 0 40px clamp(0px, calc(14vw + 40px), 240px); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.45; color: #C9D6CC; max-width: 46ch">Portfolio studies by municipality and by field, on the same measure used in the current season.</p></div></div>
+<div id="feat-4" class="t-desc"><div><p style="margin: 0; padding: 0 0 40px clamp(0px, calc(14vw + 40px), 240px); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.45; color: #C9D6CC; max-width: 46ch">Field-level history of rotation, management and weather, for good-practice and traceability programmes.</p></div></div>
 </article>
-
 </div>
 </section>
 
@@ -328,24 +365,29 @@ a{color:#C5E15C}a:hover{color:#FFFFFF}
 <span style="position: absolute; inset: 0; border-radius: 50%; background: #FFFFFF; border: 3px solid #E2783A; box-sizing: border-box"></span>
 </span>
 </div>
-<div class="t-reveal" style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 32px">
-<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(34px, 4vw, 54px); line-height: 1.05; letter-spacing: -0.02em">We are looking for a cooperative in southern Brazil for the pilot.</h2>
-<p style="margin: 0; color: #C9D6CC; font-size: 19px">Field boundaries and harvest history. Turgor runs the index season by season and compares it with what was harvested.</p>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #23402D">
-<div style="padding: 22px 0; border-bottom: 1px solid #23402D; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.25">We are also looking for partners</h3>
-<p style="margin: 0; color: #A9BBAE; font-size: 17px">One in technology, for data and satellite work. One in business, with a track record in farm credit or crop insurance.</p>
+<div class="t-reveal" style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(34px, 4vw, 54px); line-height: 1.05; letter-spacing: -0.02em">We are looking for farms and a co-op for the pilot.</h2>
+<p style="margin: 0; color: #C9D6CC; font-size: 19px">Use the free app and tell us what is missing. For co-ops and input dealers, we set up the agent under your brand.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="t-btn" href="../app/?lang=en" style="display: flex; align-items: center; gap: 12px; text-decoration: none; background: #C5E15C; color: #0A1810; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 999px; white-space: nowrap">Open the app<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1810" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<a class="t-btn" href="https://www.linkedin.com/in/janaina-fortirer-6a26b3150/" rel="noopener" style="display: flex; align-items: center; text-decoration: none; border: 1.5px solid #F2F5EF; color: #F2F5EF; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 999px">Talk to Janaina on LinkedIn</a>
 </div>
-</div></div>
+</div>
 </section>
 
 <section id="e-equipe" style="border-top: 1px solid #23402D">
 <div style="max-width: 1280px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
 <span class="t-reveal" style="flex: 0 0 220px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A9BBAE; padding-top: 10px">Team</span>
-<div class="t-reveal" style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -0.015em">Janaina Fortirer</p>
-<p style="margin: 0; font-size: 17px; color: #C5E15C; font-weight: 600">Founder and scientific lead</p>
-<p style="margin: 0; color: #C9D6CC; max-width: 60ch">Plant ecophysiologist, PhD candidate at the University of São Paulo and visiting researcher at the University of Illinois Urbana-Champaign. She studies how soybean responds to elevated CO2, drought and warming, from gas exchange to transcriptomics.</p>
+<div class="t-reveal" style="flex: 1 1 560px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px; flex: 1 1 300px">
+<p style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.015em">Janaina Fortirer</p>
+<p style="margin: 0; font-size: 17px; color: #C5E15C; font-weight: 600">Co-founder and CEO</p>
+<p style="margin: 0; color: #C9D6CC; max-width: 56ch">Plant ecophysiologist, PhD candidate at the University of São Paulo and visiting researcher at the University of Illinois Urbana-Champaign. She studies how plants respond to drought, heat and elevated CO2, from gas exchange to transcriptomics.</p>
+</div><div style="display: flex; flex-direction: column; gap: 10px; flex: 1 1 300px">
+<p style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.015em">Oric Perry</p>
+<p style="margin: 0; font-size: 17px; color: #C5E15C; font-weight: 600">Co-founder and CTO</p>
+<p style="margin: 0; color: #C9D6CC; max-width: 56ch">Leads Turgor’s technology, data and infrastructure.</p>
+</div>
 </div>
 </div>
 </section>
@@ -354,22 +396,18 @@ a{color:#C5E15C}a:hover{color:#FFFFFF}
 <div style="max-width: 1280px; margin: 0 auto; padding: 72px 24px 40px; display: flex; flex-direction: column; gap: 56px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
 <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px">
-<img src="../assets/logo-hi-light.png" alt="Turgor, crop stress intelligence" style="height: 52px; width: auto; display: block; align-self: flex-start">
+<img src="../assets/logo-hi-light.png" alt="Turgor" style="height: 52px; width: auto; display: block; align-self: flex-start">
 </div>
 <nav aria-label="Footer" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 16px">
 <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A9BBAE; padding-bottom: 6px">Turgor</span>
-<a href="#e-como" style="text-decoration: none; color: #F2F5EF; padding: 6px 0">How it works</a>
-<a href="#e-resultados" style="text-decoration: none; color: #F2F5EF; padding: 6px 0">Results</a>
-<a href="#e-clientes" style="text-decoration: none; color: #F2F5EF; padding: 6px 0">Who it's for</a>
-<a href="#e-piloto" style="text-decoration: none; color: #F2F5EF; padding: 6px 0">Pilot</a>
+<a href="#e-gratis" style="text-decoration: none; color: #F2F5EF; padding: 6px 0">Free</a><a href="#e-planos" style="text-decoration: none; color: #F2F5EF; padding: 6px 0">Plans</a><a href="#e-ciencia" style="text-decoration: none; color: #F2F5EF; padding: 6px 0">Science</a><a href="#e-clientes" style="text-decoration: none; color: #F2F5EF; padding: 6px 0">Who it is for</a><a href="../app/?lang=en" style="text-decoration: none; color: #C5E15C; padding: 6px 0">Open the app</a>
 </nav>
 </div>
-<div style="border-top: 1px solid #23402D; padding-top: 24px; font-size: 14px; color: #A9BBAE">Turgor · soybean stress intelligence · Sources: IBGE (PAM), Emater-RS, FGV-Agro, NASA (MODIS, POWER), ESA (Sentinel-2)</div>
+<div style="border-top: 1px solid #23402D; padding-top: 24px; font-size: 14px; color: #A9BBAE">Turgor · farm app with an AI agent · Sources: ESA Sentinel-2 via Microsoft Planetary Computer, Open-Meteo, NASA (MODIS, POWER), IBGE (PAM), Emater-RS</div>
 </div>
 </footer>
 
 </div>
-
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

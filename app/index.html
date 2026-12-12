@@ -57,7 +57,7 @@ label.f input,label.f select,label.f textarea{background:#06100A;border:1px soli
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--txt);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;z-index:2000;display:none;max-width:90vw;text-align:center}
 #mapbar{position:absolute;left:10px;top:10px;z-index:900;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 70px)}
 #mapbar .btn{background:rgba(10,24,16,.92)}
-#search{position:absolute;left:10px;bottom:24px;z-index:900;display:flex;gap:6px;width:min(360px,calc(100% - 20px))}
+#search{position:absolute;left:10px;bottom:30px;z-index:900;display:flex;gap:6px;width:min(360px,calc(100% - 20px))}
 #search input{flex:1;background:rgba(10,24,16,.92);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--txt);min-width:0}
 #hint{position:absolute;left:50%;top:60px;transform:translateX(-50%);z-index:900;background:rgba(10,24,16,.94);border:1px solid var(--acc);padding:8px 14px;border-radius:12px;display:none;max-width:90%;text-align:center}
 .leaflet-container{font:inherit;background:#06100A}
@@ -121,15 +121,15 @@ notesTitle:'Notas de campo',addNote:'Nova nota',noteText:'O que você viu',photo
 noNotes:'Nenhuma nota ainda.',noteSaved:'Nota salva.',where:'Local',field:'Talhão',none:'(fora dos talhões)',
 cropTitle:'Rotação e estádio',addSeason:'Nova safra',season:'Safra',crop:'Cultura',sowing:'Plantio',cycle:'Ciclo (dias)',
 noSeasons:'Nenhuma safra registrada para este talhão.',stage:'Estádio estimado',das:'Dias após o plantio',gdd:'Graus-dia (base 10 °C)',rainSeason:'Chuva desde o plantio',
-stageNote:'Estimativa pelo ciclo informado e pela temperatura. Confirme no campo.',
-critical:'Fase crítica (R1–R6) com menos de 20 mm de chuva nos últimos 14 dias. Na soja, estresse na floração e no enchimento pesa até 3× mais.',
-criticalOk:'Fase crítica (R1–R6). Chuva dos últimos 14 dias:',harvested:'Ciclo concluído',notSown:'Ainda não plantado',
+stageNote:'Estimativa pela fração do ciclo informado; graus-dia e chuva vêm do clima local. Confirme no campo. Cana, café, pastagem e hortaliças mostram só os dias desde o plantio.',
+critical:'Fase crítica (floração e enchimento de grãos) com menos de 20 mm de chuva nos últimos 14 dias. É quando a falta de água mais reduz a produtividade.',
+criticalOk:'Fase crítica (floração e enchimento de grãos). Chuva dos últimos 14 dias:',harvested:'Ciclo concluído',notSown:'Ainda não plantado',
 rotation:'Histórico de rotação',
 backup:'Seus dados ficam só neste aparelho. Faça uma cópia de vez em quando.',exportB:'Baixar cópia (JSON)',importB:'Restaurar cópia',
 imported:'Cópia restaurada.',confirmDel:'Excluir este talhão e as safras dele?',
 pro:'Em breve: plano Pro (taxa variável, zonas, máquinas) e o Agente Turgor no app e no WhatsApp.',
 locFail:'Não consegui sua posição.',saved:'Salvo.',close:'Fechar',
-soja:'Soja',milho:'Milho',trigo:'Trigo',feijao:'Feijão',algodao:'Algodão',outra:'Outra',pousio:'Pousio / cobertura',
+soja:'Soja',milho:'Milho',trigo:'Trigo',feijao:'Feijão',arroz:'Arroz',algodao:'Algodão',cana:'Cana-de-açúcar',cafe:'Café',pastagem:'Pastagem',hortalicas:'Hortaliças',outra:'Outra',pousio:'Pousio / cobertura',
 offline:'Sem conexão com',
 },
 en:{free:'Free plan',data:'Data',auto:'Detect field',draw:'Draw',loc:'My location',go:'Go',search:'Search a town',
@@ -153,15 +153,15 @@ notesTitle:'Field notes',addNote:'New note',noteText:'What you saw',photo:'Photo
 noNotes:'No notes yet.',noteSaved:'Note saved.',where:'Place',field:'Field',none:'(outside fields)',
 cropTitle:'Rotation and growth stage',addSeason:'New season',season:'Season',crop:'Crop',sowing:'Sowing',cycle:'Cycle (days)',
 noSeasons:'No seasons recorded for this field.',stage:'Estimated stage',das:'Days after sowing',gdd:'Growing degree days (base 10 °C)',rainSeason:'Rain since sowing',
-stageNote:'Estimated from the cycle you entered and temperature. Check in the field.',
-critical:'Critical phase (R1–R6) with less than 20 mm of rain in the last 14 days. In soybean, stress at flowering and pod fill weighs up to 3× more.',
-criticalOk:'Critical phase (R1–R6). Rain in the last 14 days:',harvested:'Cycle finished',notSown:'Not sown yet',
+stageNote:'Estimated from the share of the cycle you entered; degree days and rain come from local weather. Check in the field. Sugarcane, coffee, pasture and vegetables show days since planting only.',
+critical:'Critical phase (flowering and grain fill) with less than 20 mm of rain in the last 14 days. This is when water shortage cuts yield the most.',
+criticalOk:'Critical phase (flowering and grain fill). Rain in the last 14 days:',harvested:'Cycle finished',notSown:'Not sown yet',
 rotation:'Rotation history',
 backup:'Your data stays on this device only. Download a copy now and then.',exportB:'Download copy (JSON)',importB:'Restore copy',
 imported:'Copy restored.',confirmDel:'Delete this field and its seasons?',
 pro:'Coming soon: Pro plan (variable rate, zones, machinery) and the Turgor Agent in the app and on WhatsApp.',
 locFail:'Could not get your location.',saved:'Saved.',close:'Close',
-soja:'Soybean',milho:'Corn',trigo:'Wheat',feijao:'Beans',algodao:'Cotton',outra:'Other',pousio:'Fallow / cover',
+soja:'Soybean',milho:'Corn',trigo:'Wheat',feijao:'Beans',arroz:'Rice',algodao:'Cotton',cana:'Sugarcane',cafe:'Coffee',pastagem:'Pasture',hortalicas:'Vegetables',outra:'Other',pousio:'Fallow / cover',
 offline:'No connection to',
 }};
 const qs = new URLSearchParams(location.search);
@@ -221,7 +221,8 @@ async function fieldStats(id,feature){
 function ndviTileUrl(id){return `${PC}/data/v1/item/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?${itemQ(id)}&expression=${encodeURIComponent(NDVI)}&rescale=0,0.9&colormap_name=rdylgn&format=png`;}
 
 /* ---------------- map ---------------- */
-const map=L.map('map',{zoomControl:true,attributionControl:true}).setView([-28.62,-53.62],13);
+const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([-15.8,-50.5],5);
+L.control.zoom({position:'topright'}).addTo(map);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagem de base: Esri, Maxar, Earthstar · Sentinel-2: ESA/Copernicus via Microsoft Planetary Computer · Clima: Open-Meteo'}).addTo(map);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,opacity:.8}).addTo(map);
 const fieldLayer=L.layerGroup().addTo(map), noteLayer=L.layerGroup().addTo(map), tmpLayer=L.layerGroup().addTo(map);
@@ -371,12 +372,17 @@ async function paneWx(){
 }
 
 /* -------- Crops: rotation + phenology -------- */
-const CROPS=['soja','milho','trigo','feijao','algodao','pousio','outra'];
+const CROPS=['soja','milho','trigo','feijao','arroz','algodao','cana','cafe','pastagem','hortalicas','pousio','outra'];
 const STAGES={ // fraction of cycle at which stage starts
   soja:[[0,'S','Semeadura'],[0.05,'VE','Emergência'],[0.08,'VC','Cotilédone'],[0.12,'V2–Vn','Vegetativo'],[0.40,'R1','Início do florescimento'],[0.45,'R2','Florescimento pleno'],[0.52,'R3','Início das vagens'],[0.58,'R4','Vagem completa'],[0.65,'R5','Início do enchimento de grãos'],[0.76,'R6','Grão cheio'],[0.88,'R7','Início da maturação'],[0.97,'R8','Maturação plena']],
-  milho:[[0,'S','Semeadura'],[0.05,'VE','Emergência'],[0.10,'V2–Vn','Vegetativo'],[0.45,'VT','Pendoamento'],[0.48,'R1','Embonecamento'],[0.58,'R2','Grão bolha'],[0.65,'R3','Grão leitoso'],[0.72,'R4','Grão pastoso'],[0.80,'R5','Grão dentado'],[0.95,'R6','Maturidade fisiológica']]
+  milho:[[0,'S','Semeadura'],[0.05,'VE','Emergência'],[0.10,'V2–Vn','Vegetativo'],[0.45,'VT','Pendoamento'],[0.48,'R1','Embonecamento'],[0.58,'R2','Grão bolha'],[0.65,'R3','Grão leitoso'],[0.72,'R4','Grão pastoso'],[0.80,'R5','Grão dentado'],[0.95,'R6','Maturidade fisiológica']],
+  trigo:[[0,'S','Semeadura'],[0.06,'Z10','Emergência'],[0.15,'Z20','Perfilhamento'],[0.35,'Z30','Alongamento'],[0.52,'Z50','Espigamento'],[0.58,'Z60','Floração'],[0.65,'Z70','Grão leitoso'],[0.78,'Z80','Grão pastoso'],[0.92,'Z90','Maturação']],
+  arroz:[[0,'S','Semeadura'],[0.06,'V1','Emergência'],[0.12,'V3–Vn','Perfilhamento'],[0.45,'R1','Diferenciação da panícula'],[0.58,'R3','Emissão da panícula'],[0.62,'R4','Floração'],[0.68,'R5','Enchimento de grãos'],[0.85,'R7','Maturação'],[0.97,'R9','Maturação plena']],
+  feijao:[[0,'S','Semeadura'],[0.07,'V1','Emergência'],[0.12,'V2–V4','Vegetativo'],[0.38,'R5','Pré-floração'],[0.45,'R6','Floração'],[0.55,'R7','Formação de vagens'],[0.68,'R8','Enchimento de grãos'],[0.88,'R9','Maturação']]
 };
-const STAGE_EN={Semeadura:'Sowing','Emergência':'Emergence','Cotilédone':'Cotyledon',Vegetativo:'Vegetative','Início do florescimento':'Beginning bloom','Florescimento pleno':'Full bloom','Início das vagens':'Beginning pod','Vagem completa':'Full pod','Início do enchimento de grãos':'Beginning seed','Grão cheio':'Full seed','Início da maturação':'Beginning maturity','Maturação plena':'Full maturity','Pendoamento':'Tasseling','Embonecamento':'Silking','Grão bolha':'Blister','Grão leitoso':'Milk','Grão pastoso':'Dough','Grão dentado':'Dent','Maturidade fisiológica':'Physiological maturity'};
+// flowering and grain fill: the window where water and heat stress cost the most yield
+const CRITICAL={soja:['R1','R2','R3','R4','R5','R6'],milho:['VT','R1','R2','R3'],trigo:['Z50','Z60','Z70'],arroz:['R3','R4','R5'],feijao:['R6','R7','R8']};
+const STAGE_EN={'Perfilhamento':'Tillering','Alongamento':'Stem elongation','Espigamento':'Heading','Floração':'Flowering','Maturação':'Ripening','Diferenciação da panícula':'Panicle initiation','Emissão da panícula':'Heading','Enchimento de grãos':'Grain fill','Pré-floração':'Pre-flowering','Formação de vagens':'Pod formation',Semeadura:'Sowing','Emergência':'Emergence','Cotilédone':'Cotyledon',Vegetativo:'Vegetative','Início do florescimento':'Beginning bloom','Florescimento pleno':'Full bloom','Início das vagens':'Beginning pod','Vagem completa':'Full pod','Início do enchimento de grãos':'Beginning seed','Grão cheio':'Full seed','Início da maturação':'Beginning maturity','Maturação plena':'Full maturity','Pendoamento':'Tasseling','Embonecamento':'Silking','Grão bolha':'Blister','Grão leitoso':'Milk','Grão pastoso':'Dough','Grão dentado':'Dent','Maturidade fisiológica':'Physiological maturity'};
 function stageAt(crop,frac){const st=STAGES[crop]; if(!st) return null; let s=st[0]; st.forEach(x=>{if(frac>=x[0]) s=x;}); return {code:s[1],name:LANG==='pt'?s[2]:(STAGE_EN[s[2]]||s[2])};}
 function seasonLabel(){const d=new Date(), y=d.getFullYear(), m=d.getMonth(); return m>=6?`${y}/${String(y+1).slice(2)}`:`${y-1}/${String(y).slice(2)}`;}
 async function seasonWeather(lat,lng,sowing){
@@ -412,12 +418,12 @@ async function paneCrop(){
   <div class="row"><label class="f" style="flex:1">${t('sowing')}<input id="sSow" type="date" value="${today()}"></label><label class="f" style="flex:1">${t('cycle')}<input id="sCyc" type="number" min="60" max="220" value="120"></label></div>
   <button class="btn pri" id="sAdd">${t('save')}</button></div>`;
   $('#pane').innerHTML=h;
-  $('#sCrop').onchange=e=>{$('#sCyc').value={soja:120,milho:140,trigo:130,feijao:90,algodao:180}[e.target.value]||120;};
+  $('#sCrop').onchange=e=>{$('#sCyc').value={soja:120,milho:140,trigo:130,feijao:90,arroz:130,algodao:180,cana:365,cafe:365,pastagem:180,hortalicas:90,pousio:90}[e.target.value]||120;};
   $('#sAdd').onclick=async()=>{const s={id:uid(),season:$('#sSeason').value.trim()||seasonLabel(),crop:$('#sCrop').value,sowing:$('#sSow').value||today(),cycle:+$('#sCyc').value||120}; f.seasons.push(s); await persist(); toast(t('saved')); paneCrop();};
   $('#pane').querySelectorAll('[data-dels]').forEach(b=>b.onclick=async()=>{f.seasons=f.seasons.filter(x=>x.id!==b.dataset.dels); await persist(); paneCrop();});
   if(cur) phenology(f,cur);
 }
-function cropColor(c){return {soja:'#C5E15C',milho:'#F2C14E',trigo:'#E8D7A0',feijao:'#D99A6C',algodao:'#F2F5EF',pousio:'#7E9384',outra:'#A9BBAE'}[c]||'#A9BBAE';}
+function cropColor(c){return {soja:'#C5E15C',milho:'#F2C14E',trigo:'#E8D7A0',feijao:'#D99A6C',arroz:'#B8E0D2',algodao:'#F2F5EF',cana:'#7FC77A',cafe:'#C08A5B',pastagem:'#9CCB86',hortalicas:'#E6A0C4',pousio:'#7E9384',outra:'#A9BBAE'}[c]||'#A9BBAE';}
 async function phenology(f,s){
   const el=$('#phen'); const das=Math.floor((Date.now()-new Date(s.sowing+'T12:00').getTime())/864e5);
   if(das<0){el.textContent=t('notSown');return;}
@@ -428,7 +434,7 @@ async function phenology(f,s){
   let h=`<div class="kpi"><div><span class="mut small">${t('stage')}</span><b>${frac>=1?'✓':(st?st.code:'–')}</b><span class="small">${frac>=1?t('harvested'):(st?esc(st.name):'')}</span></div><div><span class="mut small">${t('das')}</span><b>${das}</b></div>`;
   if(w) h+=`<div><span class="mut small">${t('gdd')}</span><b>${fmt(w.gdd)}</b></div><div><span class="mut small">${t('rainSeason')}</span><b>${fmt(w.rain)} mm</b></div>`;
   h+='</div>';
-  if(s.crop==='soja'&&st&&frac<1&&['R1','R2','R3','R4','R5','R6'].includes(st.code)&&w){
+  if(st&&frac<1&&(CRITICAL[s.crop]||[]).includes(st.code)&&w){
     h+= w.last14<20?`<div class="alert">${t('critical')} (${fmt(w.last14)} mm)</div>`:`<div class="alert ok">${t('criticalOk')} ${fmt(w.last14)} mm</div>`;
   }
   h+=`<p class="small mut">${t('stageNote')}</p>`;
@@ -561,7 +567,10 @@ function segment(sc,lat,lng,sens){
     pts.push([cx,cy]);
   }while(!(cx===sx0&&cy===sy0)&&++guard<200000);
   if(pts.length<8) return null;
-  const simp=dp(pts.map(p=>[p[0]+0.5,p[1]+0.5]),1.6);
+  // closed contour: split at the point farthest from the start, simplify both halves
+  const P=pts.map(p=>[p[0]+0.5,p[1]+0.5]); let far=0,fd=0;
+  P.forEach((p,i)=>{const dd=Math.hypot(p[0]-P[0][0],p[1]-P[0][1]); if(dd>fd){fd=dd;far=i;}});
+  const simp=dp(P.slice(0,far+1),1.6).concat(dp(P.slice(far),1.6).slice(1));
   if(simp.length<4) return null;
   const ring=simp.slice(0,-1).map(p=>[+toX(p[0]).toFixed(6),+toY(p[1]).toFixed(6)]);
   return {ring,touches};
