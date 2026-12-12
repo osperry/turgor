@@ -56,7 +56,7 @@ label.f input,label.f select,label.f textarea{background:#06100A;border:1px soli
 .tl span{border-radius:8px;padding:4px 8px;font-size:13px;font-weight:600}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--txt);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;z-index:2000;display:none;max-width:90vw;text-align:center}
 #mapbar{position:absolute;left:10px;top:10px;z-index:900;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 70px)}
-#mapbar .btn{background:rgba(10,24,16,.92)}
+#mapbar .btn:not(.pri){background:rgba(10,24,16,.92)}
 #search{position:absolute;left:10px;bottom:30px;z-index:900;display:flex;gap:6px;width:min(360px,calc(100% - 20px))}
 #search input{flex:1;background:rgba(10,24,16,.92);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--txt);min-width:0}
 #hint{position:absolute;left:50%;top:60px;transform:translateX(-50%);z-index:900;background:rgba(10,24,16,.94);border:1px solid var(--acc);padding:8px 14px;border-radius:12px;display:none;max-width:90%;text-align:center}
