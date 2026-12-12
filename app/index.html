@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turgor · App da fazenda</title>
+<meta name="description" content="Talhões, NDVI por satélite, chuva e previsão, notas de campo, rotação e estádio da lavoura. Grátis.">
+<meta name="theme-color" content="#0A1810">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A1810;--panel:#0D1E14;--line:#23402D;--txt:#F2F5EF;--mut:#A9BBAE;--acc:#C5E15C;--grn:#3E9A5C;--warn:#E2783A;--blue:#5FA0E6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:'Figtree',system-ui,sans-serif;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--acc)}
+#app{display:grid;grid-template-rows:auto 1fr;height:100dvh}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg);z-index:1000}
+header img{height:30px}
+header .sp{flex:1}
+.btn{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:600}
+.btn.sm{padding:5px 10px;min-height:32px;font-size:14px}
+.btn.on{border-color:var(--acc);color:var(--acc)}
+.btn:disabled{opacity:.5;cursor:default}
+#main{position:relative;display:grid;grid-template-columns:1fr 400px;min-height:0}
+#map{min-height:0;background:#06100A}
+#side{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+@media (max-width:820px){#main{grid-template-columns:1fr;grid-template-rows:52% 48%}#side{border-left:0;border-top:1px solid var(--line)}}
+#tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);flex:none}
+#tabs button{flex:1 0 auto;background:none;border:0;border-bottom:3px solid transparent;padding:12px 10px;cursor:pointer;color:var(--mut);font-weight:600}
+#tabs button.on{color:var(--txt);border-bottom-color:var(--acc)}
+#pane{overflow-y:auto;padding:14px;flex:1;min-height:0}
+h2{font-family:'Outfit',sans-serif;font-size:20px;margin:0 0 10px}
+h3{font-family:'Outfit',sans-serif;font-size:16px;margin:16px 0 8px}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#0A1810}
+.card.sel{border-color:var(--acc)}
+.card.click{cursor:pointer}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:8px 0}
+.kpi div{border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.kpi b{display:block;font-family:'Outfit',sans-serif;font-size:22px}
+label.f{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-size:14px;color:var(--mut)}
+label.f input,label.f select,label.f textarea{background:#06100A;border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--txt)}
+.alert{border-left:4px solid var(--warn);background:#2a1a0d;padding:10px 12px;border-radius:8px;margin:8px 0}
+.ok{border-left-color:var(--grn);background:#0f2416}
+.chart{width:100%;height:auto;display:block}
+.tl{display:flex;gap:4px;flex-wrap:wrap}
+.tl span{border-radius:8px;padding:4px 8px;font-size:13px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--txt);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;z-index:2000;display:none;max-width:90vw;text-align:center}
+#mapbar{position:absolute;left:10px;top:10px;z-index:900;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 70px)}
+#mapbar .btn{background:rgba(10,24,16,.92)}
+#search{position:absolute;left:10px;bottom:24px;z-index:900;display:flex;gap:6px;width:min(360px,calc(100% - 20px))}
+#search input{flex:1;background:rgba(10,24,16,.92);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--txt);min-width:0}
+#hint{position:absolute;left:50%;top:60px;transform:translateX(-50%);z-index:900;background:rgba(10,24,16,.94);border:1px solid var(--acc);padding:8px 14px;border-radius:12px;display:none;max-width:90%;text-align:center}
+.leaflet-container{font:inherit;background:#06100A}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--txt)}
+.photo{width:100%;border-radius:10px;margin-top:6px}
+.legend{height:8px;border-radius:999px;background:linear-gradient(90deg,#a50026,#f46d43,#fee08b,#d9ef8b,#66bd63,#006837)}
+dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:16px;max-width:440px;width:92vw}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <a href="../" title="Turgor"><img src="../assets/logo-hi-light.png" alt="Turgor"></a>
+  <span class="mut small" data-t="free">Plano grátis</span>
+  <span class="sp"></span>
+  <button class="btn sm" id="langBtn">EN</button>
+  <button class="btn sm" id="menuBtn" data-t="data">Dados</button>
+</header>
+<div id="main">
+  <div id="map"></div>
+  <div id="mapbar">
+    <button class="btn pri" id="autoBtn" data-t="auto">Detectar talhão</button>
+    <button class="btn" id="drawBtn" data-t="draw">Desenhar</button>
+    <button class="btn" id="locBtn" data-t="loc">Minha posição</button>
+  </div>
+  <div id="hint"></div>
+  <form id="search"><input id="q" type="search" autocomplete="off"><button class="btn" data-t="go">Ir</button></form>
+  <aside id="side">
+    <nav id="tabs"></nav>
+    <div id="pane"></div>
+  </aside>
+</div>
+</div>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+'use strict';
+/* ---------------- i18n ---------------- */
+const T = {
+pt:{free:'Plano grátis',data:'Dados',auto:'Detectar talhão',draw:'Desenhar',loc:'Minha posição',go:'Ir',search:'Buscar cidade',
+tabFields:'Talhões',tabSat:'Satélite',tabWx:'Clima',tabNotes:'Notas',tabCrop:'Safras',
+noFields:'Nenhum talhão ainda. Toque em <b>Detectar talhão</b> e depois no meio de uma lavoura no mapa. Ou use <b>Desenhar</b> para marcar os cantos.',
+hintAuto:'Toque no meio de uma lavoura. A Turgor lê a imagem Sentinel-2 mais limpa e acha a borda.',
+hintDraw:'Toque nos cantos do talhão. Toque no primeiro ponto (ou em Concluir) para fechar.',
+finish:'Concluir',cancel:'Cancelar',save:'Salvar',del:'Excluir',rename:'Renomear',
+detecting:'Procurando imagem limpa e detectando a borda…',noScene:'Não achei imagem sem nuvem recente aqui.',
+detectFail:'Não consegui separar a lavoura. Tente outro ponto, mude a sensibilidade ou desenhe.',
+tooBig:'A área encostou na borda da imagem. Talvez a lavoura seja maior que 2,5 km ou a borda não ficou clara. Confira e ajuste.',
+detected:'Talhão detectado. Confira a borda e salve.',sens:'Sensibilidade',redo:'Refazer',
+fieldName:'Nome do talhão',area:'Área',ha:'ha',selectField:'Escolha um talhão na aba Talhões ou no mapa.',
+ndviTitle:'NDVI do talhão',ndviLoad:'Buscar histórico de 12 meses',ndviLoading:'Lendo imagens Sentinel-2…',ndviNone:'Sem imagens limpas no período.',
+ndviLast:'Último NDVI',ndviDate:'Data',ndviScenes:'Imagens limpas',ndviShow:'Toque num ponto do gráfico para ver o mapa daquela data.',
+ndviMap:'Mapa NDVI de',hideMap:'Esconder mapa NDVI',
+ndviNote:'Sentinel-2 L2A, 10 m. Imagens com mais de 10% de nuvem ou sombra sobre o talhão são descartadas.',
+wxTitle:'Chuva e previsão',rain7:'Chuva 7 dias',rain30:'Chuva 30 dias',next7:'Próximos 7 dias',tmax:'Máx.',tmin:'Mín.',prob:'chance',
+wxSrc:'Open-Meteo, no centro do talhão.',past:'passado',fcst:'previsão',today:'hoje',
+notesTitle:'Notas de campo',addNote:'Nova nota',noteText:'O que você viu',photo:'Foto',usePos:'Usar minha posição',useMapCenter:'Usar centro do mapa',
+noNotes:'Nenhuma nota ainda.',noteSaved:'Nota salva.',where:'Local',field:'Talhão',none:'(fora dos talhões)',
+cropTitle:'Rotação e estádio',addSeason:'Nova safra',season:'Safra',crop:'Cultura',sowing:'Plantio',cycle:'Ciclo (dias)',
+noSeasons:'Nenhuma safra registrada para este talhão.',stage:'Estádio estimado',das:'Dias após o plantio',gdd:'Graus-dia (base 10 °C)',rainSeason:'Chuva desde o plantio',
+stageNote:'Estimativa pelo ciclo informado e pela temperatura. Confirme no campo.',
+critical:'Fase crítica (R1–R6) com menos de 20 mm de chuva nos últimos 14 dias. Na soja, estresse na floração e no enchimento pesa até 3× mais.',
+criticalOk:'Fase crítica (R1–R6). Chuva dos últimos 14 dias:',harvested:'Ciclo concluído',notSown:'Ainda não plantado',
+rotation:'Histórico de rotação',
+backup:'Seus dados ficam só neste aparelho. Faça uma cópia de vez em quando.',exportB:'Baixar cópia (JSON)',importB:'Restaurar cópia',
+imported:'Cópia restaurada.',confirmDel:'Excluir este talhão e as safras dele?',
+pro:'Em breve: plano Pro (taxa variável, zonas, máquinas) e o Agente Turgor no app e no WhatsApp.',
+locFail:'Não consegui sua posição.',saved:'Salvo.',close:'Fechar',
+soja:'Soja',milho:'Milho',trigo:'Trigo',feijao:'Feijão',algodao:'Algodão',outra:'Outra',pousio:'Pousio / cobertura',
+offline:'Sem conexão com',
+},
+en:{free:'Free plan',data:'Data',auto:'Detect field',draw:'Draw',loc:'My location',go:'Go',search:'Search a town',
+tabFields:'Fields',tabSat:'Satellite',tabWx:'Weather',tabNotes:'Notes',tabCrop:'Seasons',
+noFields:'No fields yet. Tap <b>Detect field</b>, then tap the middle of a field on the map. Or use <b>Draw</b> to mark the corners.',
+hintAuto:'Tap the middle of a field. Turgor reads the clearest Sentinel-2 image and finds the edge.',
+hintDraw:'Tap the corners of the field. Tap the first point (or Finish) to close it.',
+finish:'Finish',cancel:'Cancel',save:'Save',del:'Delete',rename:'Rename',
+detecting:'Finding a clear image and detecting the edge…',noScene:'No recent cloud-free image here.',
+detectFail:'Could not separate the field. Try another point, change the sensitivity or draw it.',
+tooBig:'The area touched the edge of the image. The field may be larger than 2.5 km or the edge was unclear. Check and adjust.',
+detected:'Field detected. Check the edge and save.',sens:'Sensitivity',redo:'Redo',
+fieldName:'Field name',area:'Area',ha:'ha',selectField:'Pick a field in the Fields tab or on the map.',
+ndviTitle:'Field NDVI',ndviLoad:'Load 12-month history',ndviLoading:'Reading Sentinel-2 images…',ndviNone:'No clear images in this period.',
+ndviLast:'Latest NDVI',ndviDate:'Date',ndviScenes:'Clear images',ndviShow:'Tap a point on the chart to see that date on the map.',
+ndviMap:'NDVI map for',hideMap:'Hide NDVI map',
+ndviNote:'Sentinel-2 L2A, 10 m. Images with more than 10% cloud or shadow over the field are dropped.',
+wxTitle:'Rain and forecast',rain7:'Rain, 7 days',rain30:'Rain, 30 days',next7:'Next 7 days',tmax:'Max',tmin:'Min',prob:'chance',
+wxSrc:'Open-Meteo, at the field centre.',past:'past',fcst:'forecast',today:'today',
+notesTitle:'Field notes',addNote:'New note',noteText:'What you saw',photo:'Photo',usePos:'Use my location',useMapCenter:'Use map centre',
+noNotes:'No notes yet.',noteSaved:'Note saved.',where:'Place',field:'Field',none:'(outside fields)',
+cropTitle:'Rotation and growth stage',addSeason:'New season',season:'Season',crop:'Crop',sowing:'Sowing',cycle:'Cycle (days)',
+noSeasons:'No seasons recorded for this field.',stage:'Estimated stage',das:'Days after sowing',gdd:'Growing degree days (base 10 °C)',rainSeason:'Rain since sowing',
+stageNote:'Estimated from the cycle you entered and temperature. Check in the field.',
+critical:'Critical phase (R1–R6) with less than 20 mm of rain in the last 14 days. In soybean, stress at flowering and pod fill weighs up to 3× more.',
+criticalOk:'Critical phase (R1–R6). Rain in the last 14 days:',harvested:'Cycle finished',notSown:'Not sown yet',
+rotation:'Rotation history',
+backup:'Your data stays on this device only. Download a copy now and then.',exportB:'Download copy (JSON)',importB:'Restore copy',
+imported:'Copy restored.',confirmDel:'Delete this field and its seasons?',
+pro:'Coming soon: Pro plan (variable rate, zones, machinery) and the Turgor Agent in the app and on WhatsApp.',
+locFail:'Could not get your location.',saved:'Saved.',close:'Close',
+soja:'Soybean',milho:'Corn',trigo:'Wheat',feijao:'Beans',algodao:'Cotton',outra:'Other',pousio:'Fallow / cover',
+offline:'No connection to',
+}};
+const qs = new URLSearchParams(location.search);
+let LANG = qs.get('lang') || localStorage.getItem('turgor.lang') || (navigator.language||'pt').slice(0,2);
+if(!T[LANG]) LANG='pt';
+const t = k => (T[LANG][k] ?? T.pt[k] ?? k);
+const fmt = (n,d=0)=> (n==null||isNaN(n))?'–':n.toLocaleString(LANG==='pt'?'pt-BR':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fdate = s => new Date(s+(s.length===10?'T12:00:00':'')).toLocaleDateString(LANG==='pt'?'pt-BR':'en-US',{day:'2-digit',month:'short',year:'2-digit'});
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today = () => new Date().toISOString().slice(0,10);
+function toast(msg,ms=3200){const e=$('#toast');e.textContent=msg;e.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>e.style.display='none',ms);}
+
+/* ---------------- storage (IndexedDB) ---------------- */
+const DB = {
+  db:null,
+  open(){return new Promise((res,rej)=>{const r=indexedDB.open('turgor',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res()};r.onerror=()=>rej(r.error);});},
+  get(k){return new Promise(res=>{const r=this.db.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(undefined);});},
+  set(k,v){return new Promise(res=>{const tx=this.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res();});}
+};
+let S = {fields:[],notes:[]};
+async function load(){const d=await DB.get('state'); if(d) S=Object.assign({fields:[],notes:[]},d);}
+async function persist(){await DB.set('state',S);}
+
+/* ---------------- geo helpers ---------------- */
+function ringAreaHa(ring){ // ring: [[lng,lat],...], spherical excess approx
+  const R=6378137, rad=Math.PI/180; let a=0;
+  for(let i=0;i<ring.length;i++){const p1=ring[i],p2=ring[(i+1)%ring.length];a+=(p2[0]-p1[0])*rad*(2+Math.sin(p1[1]*rad)+Math.sin(p2[1]*rad));}
+  return Math.abs(a*R*R/2)/10000;
+}
+function centroid(ring){let x=0,y=0;ring.forEach(p=>{x+=p[0];y+=p[1]});return [x/ring.length,y/ring.length];}
+function inRing(pt,ring){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if(((a[1]>pt[1])!==(b[1]>pt[1]))&&(pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0]))c=!c;}return c;}
+function closeRing(r){const a=r[0],b=r[r.length-1];return (a[0]===b[0]&&a[1]===b[1])?r:r.concat([a]);}
+function featureOf(f){return {type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[closeRing(f.ring)]}};}
+function bboxOf(ring){let a=[180,90,-180,-90];ring.forEach(p=>{a[0]=Math.min(a[0],p[0]);a[1]=Math.min(a[1],p[1]);a[2]=Math.max(a[2],p[0]);a[3]=Math.max(a[3],p[1])});return a;}
+
+/* ---------------- Sentinel-2 via Microsoft Planetary Computer ---------------- */
+const PC='https://planetarycomputer.microsoft.com/api';
+const NDVI='(B08-B04)/(B08+B04)';
+const BAD='(SCL==3)|(SCL==8)|(SCL==9)|(SCL==10)|(SCL==0)|(SCL==1)';
+async function stacSearch(geom,from,to,maxCloud,limit=100){
+  const body={collections:['sentinel-2-l2a'],intersects:geom,datetime:`${from}T00:00:00Z/${to}T23:59:59Z`,query:{'eo:cloud_cover':{lt:maxCloud}},limit,sortby:[{field:'datetime',direction:'desc'}]};
+  const r=await fetch(PC+'/stac/v1/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok) throw new Error('STAC '+r.status);
+  return (await r.json()).features||[];
+}
+const itemQ = id => `collection=sentinel-2-l2a&item=${encodeURIComponent(id)}&asset_as_band=true`;
+async function fieldStats(id,feature){
+  const u=`${PC}/data/v1/item/statistics?${itemQ(id)}&expression=${encodeURIComponent(NDVI+';'+BAD)}`;
+  const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(feature)});
+  if(!r.ok) return null;
+  const st=(await r.json()).properties?.statistics||{}; const v=Object.values(st);
+  if(v.length<2) return null;
+  return {ndvi:v[0].mean,bad:v[1].mean,count:v[0].count};
+}
+function ndviTileUrl(id){return `${PC}/data/v1/item/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?${itemQ(id)}&expression=${encodeURIComponent(NDVI)}&rescale=0,0.9&colormap_name=rdylgn&format=png`;}
+
+/* ---------------- map ---------------- */
+const map=L.map('map',{zoomControl:true,attributionControl:true}).setView([-28.62,-53.62],13);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagem de base: Esri, Maxar, Earthstar · Sentinel-2: ESA/Copernicus via Microsoft Planetary Computer · Clima: Open-Meteo'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,opacity:.8}).addTo(map);
+const fieldLayer=L.layerGroup().addTo(map), noteLayer=L.layerGroup().addTo(map), tmpLayer=L.layerGroup().addTo(map);
+let ndviOverlay=null, sel=null, tab='fields', mode=null;
+
+function drawFields(){
+  fieldLayer.clearLayers();
+  S.fields.forEach(f=>{
+    const isSel=sel===f.id;
+    const p=L.polygon(f.ring.map(q=>[q[1],q[0]]),{color:isSel?'#C5E15C':'#F2F5EF',weight:isSel?3:2,fillOpacity:isSel?0.08:0.15,fillColor:'#C5E15C'});
+    p.on('click',e=>{if(mode) return; L.DomEvent.stop(e); selectField(f.id);});
+    p.bindTooltip(esc(f.name),{sticky:true});
+    p.addTo(fieldLayer);
+  });
+}
+function drawNotes(){
+  noteLayer.clearLayers();
+  S.notes.forEach(n=>{
+    const m=L.circleMarker([n.lat,n.lng],{radius:7,color:'#0A1810',weight:2,fillColor:'#5FA0E6',fillOpacity:1});
+    m.bindPopup(`<b>${fdate(n.date)}</b><br>${esc(n.text)}${n.photo?`<img class="photo" src="${n.photo}" alt="">`:''}`);
+    m.addTo(noteLayer);
+  });
+}
+function selectField(id,fly=true){
+  sel=id; drawFields();
+  const f=S.fields.find(x=>x.id===id);
+  if(f&&fly) map.fitBounds(L.polygon(f.ring.map(q=>[q[1],q[0]])).getBounds(),{padding:[30,30],maxZoom:16});
+  if(tab==='fields') tab='sat';
+  render();
+}
+const curField=()=>S.fields.find(x=>x.id===sel);
+
+/* ---------------- tabs / render ---------------- */
+const TABS=[['fields','tabFields'],['sat','tabSat'],['wx','tabWx'],['crop','tabCrop'],['notes','tabNotes']];
+function renderTabs(){
+  $('#tabs').innerHTML=TABS.map(([k,l])=>`<button data-k="${k}" class="${tab===k?'on':''}">${t(l)}</button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;render();});
+}
+function render(){
+  document.documentElement.lang=LANG==='pt'?'pt-BR':'en';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('#q').placeholder=t('search'); $('#langBtn').textContent=LANG==='pt'?'EN':'PT';
+  renderTabs();
+  ({fields:paneFields,sat:paneSat,wx:paneWx,crop:paneCrop,notes:paneNotes})[tab]();
+}
+function needField(){ if(curField()) return false; $('#pane').innerHTML=`<p class="mut">${t('selectField')}</p>`+fieldList(); bindFieldList(); return true; }
+function fieldList(){
+  return S.fields.map(f=>`<div class="card click ${sel===f.id?'sel':''}" data-id="${f.id}"><div class="row"><b>${esc(f.name)}</b><span class="sp" style="flex:1"></span><span class="mut">${fmt(f.areaHa,1)} ${t('ha')}</span></div>${lastSeasonLine(f)}</div>`).join('');
+}
+function bindFieldList(){ $('#pane').querySelectorAll('[data-id]').forEach(c=>c.onclick=()=>selectField(c.dataset.id)); }
+function lastSeasonLine(f){const s=(f.seasons||[]).slice().sort((a,b)=>a.sowing<b.sowing?1:-1)[0]; return s?`<div class="mut small">${esc(s.season)} · ${t(s.crop)}</div>`:'';}
+
+/* -------- Fields pane -------- */
+function paneFields(){
+  const total=S.fields.reduce((a,f)=>a+f.areaHa,0);
+  $('#pane').innerHTML=`<h2>${t('tabFields')}</h2>`+
+    (S.fields.length?`<p class="mut">${S.fields.length} · ${fmt(total,1)} ${t('ha')}</p>`+fieldList():`<p class="mut">${t('noFields')}</p>`)+
+    (curField()?`<div class="row" style="margin-top:8px"><button class="btn sm" id="ren">${t('rename')}</button><button class="btn sm" id="del">${t('del')}</button></div>`:'')+
+    `<p class="mut small" style="margin-top:18px">${t('pro')}</p>`;
+  bindFieldList();
+  const f=curField();
+  if(f){
+    $('#ren').onclick=async()=>{const n=prompt(t('fieldName'),f.name); if(n){f.name=n.trim()||f.name; await persist(); drawFields(); render();}};
+    $('#del').onclick=async()=>{if(!confirm(t('confirmDel')))return; S.fields=S.fields.filter(x=>x.id!==f.id); sel=null; await persist(); clearNdvi(); drawFields(); render();};
+  }
+}
+
+/* -------- Satellite pane -------- */
+function clearNdvi(){ if(ndviOverlay){map.removeLayer(ndviOverlay);ndviOverlay=null;} }
+function showNdvi(id){ clearNdvi(); const f=curField(); ndviOverlay=L.tileLayer(ndviTileUrl(id),{maxZoom:19,opacity:.85,bounds:f?L.polygon(f.ring.map(q=>[q[1],q[0]])).getBounds().pad(0.6):undefined}).addTo(map); }
+function paneSat(){
+  if(needField()) return;
+  const f=curField(), s=f.ndvi;
+  let h=`<h2>${t('ndviTitle')} · ${esc(f.name)}</h2>`;
+  if(s&&s.series&&s.series.length){
+    const last=s.series[s.series.length-1];
+    h+=`<div class="kpi"><div><span class="mut small">${t('ndviLast')}</span><b>${fmt(last.v,2)}</b></div><div><span class="mut small">${t('ndviDate')}</span><b style="font-size:17px">${fdate(last.d)}</b></div><div><span class="mut small">${t('ndviScenes')}</span><b>${s.series.length}</b></div></div>`;
+    h+=ndviChart(s.series)+`<div class="legend" title="NDVI 0 → 0,9"></div><div class="row mut small" style="justify-content:space-between"><span>0</span><span>0,45</span><span>0,9</span></div>`;
+    h+=`<p class="mut small">${t('ndviShow')}</p><div id="ndviMapInfo"></div>`;
+  }
+  h+=`<div class="row" style="margin-top:10px"><button class="btn ${s?'':'pri'}" id="ndviLoad">${t('ndviLoad')}</button>${ndviOverlay?`<button class="btn sm" id="ndviHide">${t('hideMap')}</button>`:''}</div><div id="ndviMsg" class="mut small" style="margin-top:8px"></div><p class="mut small">${t('ndviNote')}</p>`;
+  $('#pane').innerHTML=h;
+  $('#ndviLoad').onclick=()=>loadNdvi(f);
+  if($('#ndviHide')) $('#ndviHide').onclick=()=>{clearNdvi();render();};
+  $('#pane').querySelectorAll('[data-scene]').forEach(c=>c.onclick=()=>{showNdvi(c.dataset.scene); $('#ndviMapInfo').innerHTML=`<p>${t('ndviMap')} <b>${fdate(c.dataset.date)}</b></p>`;});
+}
+function ndviChart(series){
+  const W=360,H=170,P=28; const t0=new Date(series[0].d).getTime(), t1=Math.max(new Date(series[series.length-1].d).getTime(),t0+864e5);
+  const X=d=>P+(new Date(d).getTime()-t0)/(t1-t0)*(W-P-8), Y=v=>H-20-(Math.max(0,Math.min(1,v)))*(H-34);
+  const col=v=>v<0.2?'#f46d43':v<0.4?'#fee08b':v<0.6?'#d9ef8b':v<0.75?'#66bd63':'#1a9850';
+  let g=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="NDVI">`;
+  [0,0.25,0.5,0.75,1].forEach(v=>{g+=`<line x1="${P}" x2="${W-8}" y1="${Y(v)}" y2="${Y(v)}" stroke="#23402D"/><text x="2" y="${Y(v)+4}" fill="#A9BBAE" font-size="10">${v}</text>`;});
+  g+=`<polyline fill="none" stroke="#C5E15C" stroke-width="2" points="${series.map(p=>X(p.d)+','+Y(p.v)).join(' ')}"/>`;
+  series.forEach(p=>{g+=`<circle data-scene="${esc(p.id)}" data-date="${p.d}" cx="${X(p.d)}" cy="${Y(p.v)}" r="6" fill="${col(p.v)}" stroke="#0A1810" stroke-width="1.5" style="cursor:pointer"><title>${fdate(p.d)}: ${fmt(p.v,2)}</title></circle>`;});
+  const m0=new Date(t0); m0.setDate(1);
+  for(let m=new Date(m0);m.getTime()<=t1;m.setMonth(m.getMonth()+2)){ if(m.getTime()<t0) continue; g+=`<text x="${X(m.toISOString().slice(0,10))}" y="${H-4}" fill="#A9BBAE" font-size="10" text-anchor="middle">${m.toLocaleDateString(LANG==='pt'?'pt-BR':'en-US',{month:'short'})}</text>`;}
+  return g+'</svg>';
+}
+async function loadNdvi(f){
+  const msg=$('#ndviMsg'); $('#ndviLoad').disabled=true; msg.textContent=t('ndviLoading');
+  try{
+    const feat=featureOf(f); const to=today(); const from=new Date(Date.now()-365*864e5).toISOString().slice(0,10);
+    const items=await stacSearch(feat.geometry,from,to,60,150);
+    const byDate=new Map(); items.forEach(it=>{const d=it.properties.datetime.slice(0,10); if(!byDate.has(d)) byDate.set(d,it);});
+    const list=[...byDate.values()].slice(0,60);
+    const out=[]; let done=0;
+    const worker=async()=>{while(list.length){const it=list.shift(); try{const st=await fieldStats(it.id,feat); if(st&&st.bad<=0.1&&st.count>4&&st.ndvi!=null&&isFinite(st.ndvi)) out.push({d:it.properties.datetime.slice(0,10),v:st.ndvi,id:it.id});}catch(e){} done++; msg.textContent=`${t('ndviLoading')} ${done}/${byDate.size>60?60:byDate.size}`;}};
+    await Promise.all([worker(),worker(),worker(),worker()]);
+    out.sort((a,b)=>a.d<b.d?-1:1);
+    f.ndvi={updated:to,series:out}; await persist();
+    if(!out.length){msg.textContent=t('ndviNone');$('#ndviLoad').disabled=false;return;}
+    showNdvi(out[out.length-1].id);
+    render();
+  }catch(e){msg.textContent=t('offline')+' Planetary Computer ('+e.message+')';$('#ndviLoad').disabled=false;}
+}
+
+/* -------- Weather -------- */
+const wxCache={};
+async function getWx(lat,lng){
+  const k=lat.toFixed(3)+','+lng.toFixed(3);
+  if(wxCache[k]&&Date.now()-wxCache[k].t<30*60e3) return wxCache[k].d;
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,precipitation_probability_max&past_days=30&forecast_days=8&timezone=auto`;
+  const r=await fetch(u); if(!r.ok) throw new Error(r.status); const d=(await r.json()).daily;
+  wxCache[k]={t:Date.now(),d}; return d;
+}
+async function paneWx(){
+  if(needField()) return;
+  const f=curField(), [lng,lat]=centroid(f.ring);
+  $('#pane').innerHTML=`<h2>${t('wxTitle')} · ${esc(f.name)}</h2><p class="mut">…</p>`;
+  let d; try{d=await getWx(lat,lng);}catch(e){$('#pane').innerHTML+=`<p class="alert">${t('offline')} Open-Meteo</p>`;return;}
+  if(tab!=='wx'||curField()!==f) return;
+  const td=today(); const i0=d.time.indexOf(td)>=0?d.time.indexOf(td):30;
+  const sum=(a,b)=>d.precipitation_sum.slice(a,b).reduce((x,y)=>x+(y||0),0);
+  const r7=sum(i0-7,i0), r30=sum(i0-30,i0), n7=sum(i0,i0+7);
+  let h=`<h2>${t('wxTitle')} · ${esc(f.name)}</h2><div class="kpi"><div><span class="mut small">${t('rain7')}</span><b>${fmt(r7)} mm</b></div><div><span class="mut small">${t('rain30')}</span><b>${fmt(r30)} mm</b></div><div><span class="mut small">${t('next7')}</span><b>${fmt(n7)} mm</b></div></div>`;
+  // rain chart: last 14 + next 7
+  const a=Math.max(0,i0-14), b=Math.min(d.time.length,i0+8), n=b-a, W=360,H=150,bw=(W-10)/n;
+  const mx=Math.max(10,...d.precipitation_sum.slice(a,b).map(x=>x||0));
+  let g=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="rain">`;
+  for(let i=a;i<b;i++){const v=d.precipitation_sum[i]||0, x=5+(i-a)*bw, hh=v/mx*(H-40); g+=`<rect x="${x+1}" y="${H-22-hh}" width="${bw-2}" height="${hh}" rx="2" fill="${i<i0?'#5FA0E6':'#C5E15C'}" opacity="${i<i0?0.9:0.75}"><title>${d.time[i]}: ${fmt(v,1)} mm</title></rect>`; if(v>=1) g+=`<text x="${x+bw/2}" y="${H-26-hh}" fill="#F2F5EF" font-size="9" text-anchor="middle">${Math.round(v)}</text>`;}
+  g+=`<line x1="${5+(i0-a)*bw}" x2="${5+(i0-a)*bw}" y1="6" y2="${H-20}" stroke="#F2F5EF" stroke-dasharray="3 3"/><text x="${5+(i0-a)*bw+3}" y="14" fill="#F2F5EF" font-size="10">${t('today')}</text><text x="6" y="${H-6}" fill="#A9BBAE" font-size="10">${t('past')}</text><text x="${W-6}" y="${H-6}" fill="#A9BBAE" font-size="10" text-anchor="end">${t('fcst')}</text></svg>`;
+  h+=g;
+  h+='<h3>'+t('next7')+'</h3>';
+  for(let i=i0;i<Math.min(i0+7,d.time.length);i++){h+=`<div class="row" style="border-bottom:1px solid var(--line);padding:6px 0"><span style="width:90px">${new Date(d.time[i]+'T12:00').toLocaleDateString(LANG==='pt'?'pt-BR':'en-US',{weekday:'short',day:'2-digit'})}</span><b style="width:70px">${fmt(d.precipitation_sum[i],1)} mm</b><span class="mut small" style="width:70px">${d.precipitation_probability_max?.[i]??'–'}% ${t('prob')}</span><span class="mut small">${fmt(d.temperature_2m_min[i])}° / ${fmt(d.temperature_2m_max[i])}°</span></div>`;}
+  h+=`<p class="mut small">${t('wxSrc')}</p>`;
+  $('#pane').innerHTML=h;
+}
+
+/* -------- Crops: rotation + phenology -------- */
+const CROPS=['soja','milho','trigo','feijao','algodao','pousio','outra'];
+const STAGES={ // fraction of cycle at which stage starts
+  soja:[[0,'S','Semeadura'],[0.05,'VE','Emergência'],[0.08,'VC','Cotilédone'],[0.12,'V2–Vn','Vegetativo'],[0.40,'R1','Início do florescimento'],[0.45,'R2','Florescimento pleno'],[0.52,'R3','Início das vagens'],[0.58,'R4','Vagem completa'],[0.65,'R5','Início do enchimento de grãos'],[0.76,'R6','Grão cheio'],[0.88,'R7','Início da maturação'],[0.97,'R8','Maturação plena']],
+  milho:[[0,'S','Semeadura'],[0.05,'VE','Emergência'],[0.10,'V2–Vn','Vegetativo'],[0.45,'VT','Pendoamento'],[0.48,'R1','Embonecamento'],[0.58,'R2','Grão bolha'],[0.65,'R3','Grão leitoso'],[0.72,'R4','Grão pastoso'],[0.80,'R5','Grão dentado'],[0.95,'R6','Maturidade fisiológica']]
+};
+const STAGE_EN={Semeadura:'Sowing','Emergência':'Emergence','Cotilédone':'Cotyledon',Vegetativo:'Vegetative','Início do florescimento':'Beginning bloom','Florescimento pleno':'Full bloom','Início das vagens':'Beginning pod','Vagem completa':'Full pod','Início do enchimento de grãos':'Beginning seed','Grão cheio':'Full seed','Início da maturação':'Beginning maturity','Maturação plena':'Full maturity','Pendoamento':'Tasseling','Embonecamento':'Silking','Grão bolha':'Blister','Grão leitoso':'Milk','Grão pastoso':'Dough','Grão dentado':'Dent','Maturidade fisiológica':'Physiological maturity'};
+function stageAt(crop,frac){const st=STAGES[crop]; if(!st) return null; let s=st[0]; st.forEach(x=>{if(frac>=x[0]) s=x;}); return {code:s[1],name:LANG==='pt'?s[2]:(STAGE_EN[s[2]]||s[2])};}
+function seasonLabel(){const d=new Date(), y=d.getFullYear(), m=d.getMonth(); return m>=6?`${y}/${String(y+1).slice(2)}`:`${y-1}/${String(y).slice(2)}`;}
+async function seasonWeather(lat,lng,sowing){
+  const das=Math.floor((Date.now()-new Date(sowing+'T12:00').getTime())/864e5);
+  const days=[];
+  if(das>85){
+    const end=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+    const r=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lng}&start_date=${sowing}&end_date=${end}&daily=precipitation_sum,temperature_2m_max,temperature_2m_min&timezone=auto`);
+    if(r.ok){const d=(await r.json()).daily; d.time.forEach((tm,i)=>days.push({d:tm,p:d.precipitation_sum[i],x:d.temperature_2m_max[i],n:d.temperature_2m_min[i]}));}
+  }
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&daily=precipitation_sum,temperature_2m_max,temperature_2m_min&past_days=${Math.min(92,Math.max(1,das+1))}&forecast_days=1&timezone=auto`);
+  if(r.ok){const d=(await r.json()).daily; const have=new Set(days.map(x=>x.d)); d.time.forEach((tm,i)=>{if(tm>=sowing&&tm<=today()&&!have.has(tm)&&d.precipitation_sum[i]!=null) days.push({d:tm,p:d.precipitation_sum[i],x:d.temperature_2m_max[i],n:d.temperature_2m_min[i]});});}
+  days.sort((a,b)=>a.d<b.d?-1:1);
+  let gdd=0, rain=0; days.forEach(x=>{if(x.x==null||x.n==null)return; const tx=Math.min(x.x,30), tn=Math.max(x.n,10); gdd+=Math.max(0,(tx+tn)/2-10); rain+=x.p||0;});
+  const last14=days.filter(x=>x.d>new Date(Date.now()-15*864e5).toISOString().slice(0,10)).reduce((a,x)=>a+(x.p||0),0);
+  return {gdd,rain,last14,das};
+}
+async function paneCrop(){
+  if(needField()) return;
+  const f=curField(); f.seasons=f.seasons||[];
+  const ss=f.seasons.slice().sort((a,b)=>a.sowing<b.sowing?1:-1);
+  let h=`<h2>${t('cropTitle')} · ${esc(f.name)}</h2>`;
+  const cur=ss[0];
+  if(cur){
+    const das=Math.floor((Date.now()-new Date(cur.sowing+'T12:00').getTime())/864e5);
+    h+=`<div class="card"><div class="row"><b>${esc(cur.season)} · ${t(cur.crop)}</b><span style="flex:1"></span><span class="mut small">${t('sowing')}: ${fdate(cur.sowing)}</span></div><div id="phen" class="mut">…</div></div>`;
+    h+=`<input type="hidden" id="das" value="${das}">`;
+  } else h+=`<p class="mut">${t('noSeasons')}</p>`;
+  h+=`<h3>${t('rotation')}</h3><div class="tl">`+ss.slice().reverse().map(s=>`<span style="background:${cropColor(s.crop)};color:#0A1810" title="${esc(s.sowing)}">${esc(s.season)} ${t(s.crop)}</span>`).join('')+`</div>`;
+  h+=ss.map(s=>`<div class="row small" style="border-bottom:1px solid var(--line);padding:6px 0"><span style="width:70px">${esc(s.season)}</span><b style="width:90px">${t(s.crop)}</b><span class="mut">${fdate(s.sowing)} · ${s.cycle} d</span><span style="flex:1"></span><button class="btn sm" data-dels="${s.id}">${t('del')}</button></div>`).join('');
+  h+=`<div class="card" style="margin-top:12px"><b>${t('addSeason')}</b>
+  <div class="row"><label class="f" style="flex:1">${t('season')}<input id="sSeason" value="${seasonLabel()}"></label><label class="f" style="flex:1">${t('crop')}<select id="sCrop">${CROPS.map(c=>`<option value="${c}">${t(c)}</option>`).join('')}</select></label></div>
+  <div class="row"><label class="f" style="flex:1">${t('sowing')}<input id="sSow" type="date" value="${today()}"></label><label class="f" style="flex:1">${t('cycle')}<input id="sCyc" type="number" min="60" max="220" value="120"></label></div>
+  <button class="btn pri" id="sAdd">${t('save')}</button></div>`;
+  $('#pane').innerHTML=h;
+  $('#sCrop').onchange=e=>{$('#sCyc').value={soja:120,milho:140,trigo:130,feijao:90,algodao:180}[e.target.value]||120;};
+  $('#sAdd').onclick=async()=>{const s={id:uid(),season:$('#sSeason').value.trim()||seasonLabel(),crop:$('#sCrop').value,sowing:$('#sSow').value||today(),cycle:+$('#sCyc').value||120}; f.seasons.push(s); await persist(); toast(t('saved')); paneCrop();};
+  $('#pane').querySelectorAll('[data-dels]').forEach(b=>b.onclick=async()=>{f.seasons=f.seasons.filter(x=>x.id!==b.dataset.dels); await persist(); paneCrop();});
+  if(cur) phenology(f,cur);
+}
+function cropColor(c){return {soja:'#C5E15C',milho:'#F2C14E',trigo:'#E8D7A0',feijao:'#D99A6C',algodao:'#F2F5EF',pousio:'#7E9384',outra:'#A9BBAE'}[c]||'#A9BBAE';}
+async function phenology(f,s){
+  const el=$('#phen'); const das=Math.floor((Date.now()-new Date(s.sowing+'T12:00').getTime())/864e5);
+  if(das<0){el.textContent=t('notSown');return;}
+  const [lng,lat]=centroid(f.ring);
+  let w=null; try{w=await seasonWeather(lat,lng,s.sowing);}catch(e){}
+  if(!document.body.contains(el)) return;
+  const frac=das/s.cycle; const st=stageAt(s.crop,frac);
+  let h=`<div class="kpi"><div><span class="mut small">${t('stage')}</span><b>${frac>=1?'✓':(st?st.code:'–')}</b><span class="small">${frac>=1?t('harvested'):(st?esc(st.name):'')}</span></div><div><span class="mut small">${t('das')}</span><b>${das}</b></div>`;
+  if(w) h+=`<div><span class="mut small">${t('gdd')}</span><b>${fmt(w.gdd)}</b></div><div><span class="mut small">${t('rainSeason')}</span><b>${fmt(w.rain)} mm</b></div>`;
+  h+='</div>';
+  if(s.crop==='soja'&&st&&frac<1&&['R1','R2','R3','R4','R5','R6'].includes(st.code)&&w){
+    h+= w.last14<20?`<div class="alert">${t('critical')} (${fmt(w.last14)} mm)</div>`:`<div class="alert ok">${t('criticalOk')} ${fmt(w.last14)} mm</div>`;
+  }
+  h+=`<p class="small mut">${t('stageNote')}</p>`;
+  el.innerHTML=h; el.classList.remove('mut');
+}
+
+/* -------- Notes -------- */
+function paneNotes(){
+  const list=S.notes.slice().sort((a,b)=>a.date<b.date?1:-1);
+  let h=`<h2>${t('notesTitle')}</h2><button class="btn pri" id="nNew">${t('addNote')}</button><div style="margin-top:12px">`;
+  h+= list.length? list.map(n=>{const fl=S.fields.find(x=>x.id===n.fieldId);return `<div class="card click" data-n="${n.id}"><div class="row"><b>${fdate(n.date)}</b><span class="mut small">${fl?esc(fl.name):t('none')}</span><span style="flex:1"></span><button class="btn sm" data-deln="${n.id}">${t('del')}</button></div><div>${esc(n.text)}</div>${n.photo?`<img class="photo" src="${n.photo}" alt="">`:''}</div>`;}).join('') : `<p class="mut">${t('noNotes')}</p>`;
+  $('#pane').innerHTML=h+'</div>';
+  $('#nNew').onclick=noteDialog;
+  $('#pane').querySelectorAll('[data-n]').forEach(c=>c.onclick=e=>{if(e.target.dataset.deln)return; const n=S.notes.find(x=>x.id===c.dataset.n); map.setView([n.lat,n.lng],17);});
+  $('#pane').querySelectorAll('[data-deln]').forEach(b=>b.onclick=async()=>{S.notes=S.notes.filter(x=>x.id!==b.dataset.deln); await persist(); drawNotes(); paneNotes();});
+}
+function noteDialog(){
+  const d=$('#dlg'); let pos=null, photo=null;
+  d.innerHTML=`<h2>${t('addNote')}</h2><label class="f">${t('noteText')}<textarea id="nTxt" rows="3"></textarea></label>
+  <label class="f">${t('photo')}<input id="nPh" type="file" accept="image/*" capture="environment"></label><img id="nPrev" class="photo" style="display:none" alt="">
+  <div class="row"><button class="btn sm" id="nGps">${t('usePos')}</button><button class="btn sm" id="nCtr">${t('useMapCenter')}</button></div><p class="mut small" id="nPos"></p>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="nCan">${t('cancel')}</button><button class="btn pri" id="nOk">${t('save')}</button></div>`;
+  const setPos=(lat,lng)=>{pos={lat,lng}; $('#nPos').textContent=`${t('where')}: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;};
+  const c=map.getCenter(); setPos(c.lat,c.lng);
+  $('#nCtr').onclick=()=>{const c=map.getCenter(); setPos(c.lat,c.lng);};
+  $('#nGps').onclick=()=>navigator.geolocation.getCurrentPosition(p=>setPos(p.coords.latitude,p.coords.longitude),()=>toast(t('locFail')),{enableHighAccuracy:true,timeout:15000});
+  navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>setPos(p.coords.latitude,p.coords.longitude),()=>{},{enableHighAccuracy:true,timeout:8000});
+  $('#nPh').onchange=async e=>{const file=e.target.files[0]; if(!file)return; photo=await shrink(file,900); $('#nPrev').src=photo; $('#nPrev').style.display='block';};
+  $('#nCan').onclick=()=>d.close();
+  $('#nOk').onclick=async()=>{
+    const text=$('#nTxt').value.trim(); if(!text&&!photo){d.close();return;}
+    const fl=S.fields.find(f=>inRing([pos.lng,pos.lat],f.ring));
+    S.notes.push({id:uid(),date:new Date().toISOString(),text,photo,lat:pos.lat,lng:pos.lng,fieldId:fl?fl.id:null});
+    await persist(); d.close(); drawNotes(); toast(t('noteSaved')); tab='notes'; render();
+  };
+  d.showModal();
+}
+function shrink(file,max){return new Promise(res=>{const img=new Image(); img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)); const c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',0.72)); URL.revokeObjectURL(img.src);}; img.src=URL.createObjectURL(file);});}
+
+/* ---------------- drawing mode ---------------- */
+let drawPts=[];
+function setHint(s){const h=$('#hint'); if(!s){h.style.display='none';return;} h.innerHTML=s; h.style.display='block';}
+function startDraw(){
+  stopModes(); mode='draw'; drawPts=[]; $('#drawBtn').classList.add('on');
+  setHint(`${t('hintDraw')} <div class="row" style="justify-content:center;margin-top:6px"><button class="btn sm pri" id="hFin">${t('finish')}</button><button class="btn sm" id="hCan">${t('cancel')}</button></div>`);
+  $('#hFin').onclick=finishDraw; $('#hCan').onclick=stopModes;
+}
+function redrawTmp(){
+  tmpLayer.clearLayers();
+  if(drawPts.length>1) L.polyline(drawPts,{color:'#C5E15C',weight:2,dashArray:'5 5'}).addTo(tmpLayer);
+  drawPts.forEach((p,i)=>{const m=L.circleMarker(p,{radius:i===0?8:5,color:'#0A1810',fillColor:'#C5E15C',fillOpacity:1,weight:2}).addTo(tmpLayer); if(i===0) m.on('click',e=>{L.DomEvent.stop(e); finishDraw();});});
+}
+function finishDraw(){
+  if(drawPts.length<3){stopModes();return;}
+  const ring=drawPts.map(p=>[p.lng,p.lat]); stopModes(); proposeField(ring,null);
+}
+function stopModes(){mode=null; drawPts=[]; tmpLayer.clearLayers(); setHint(null); $('#drawBtn').classList.remove('on'); $('#autoBtn').classList.remove('on');}
+map.on('click',e=>{
+  if(mode==='draw'){drawPts.push(e.latlng); redrawTmp(); return;}
+  if(mode==='auto'){autoDetect(e.latlng.lat,e.latlng.lng,1); return;}
+});
+
+/* ---------------- automatic field boundary ---------------- */
+async function autoDetect(lat,lng,sens,sceneCache){
+  mode=null; $('#autoBtn').classList.remove('on'); setHint(t('detecting'));
+  tmpLayer.clearLayers(); L.circleMarker([lat,lng],{radius:6,color:'#0A1810',fillColor:'#C5E15C',fillOpacity:1}).addTo(tmpLayer);
+  try{
+    let sc=sceneCache;
+    if(!sc){
+      const pt={type:'Point',coordinates:[lng,lat]};
+      const to=today(), from=new Date(Date.now()-150*864e5).toISOString().slice(0,10);
+      let items=await stacSearch(pt,from,to,10,40);
+      if(!items.length) items=await stacSearch(pt,new Date(Date.now()-400*864e5).toISOString().slice(0,10),to,10,40);
+      if(!items.length){setHint(null);toast(t('noScene'),5000);return;}
+      // prefer the greenest-season scene among the 6 clearest recent ones: just take clearest of the most recent 6
+      const cand=items.slice(0,8).sort((a,b)=>a.properties['eo:cloud_cover']-b.properties['eo:cloud_cover'])[0];
+      const half=0.012, cosl=Math.cos(lat*Math.PI/180), hx=half/cosl;
+      const bb=[lng-hx,lat-half,lng+hx,lat+half], N=400;
+      const u=`${PC}/data/v1/item/bbox/${bb.map(v=>v.toFixed(6)).join(',')}/${N}x${N}.png?${itemQ(cand.id)}&expression=${encodeURIComponent(NDVI+';B11;B02')}&rescale=-0.2,1&rescale=0,5000&rescale=0,3000`;
+      const r=await fetch(u); if(!r.ok) throw new Error('bbox '+r.status);
+      const bmp=await createImageBitmap(await r.blob()); const cv=document.createElement('canvas'); cv.width=bmp.width; cv.height=bmp.height;
+      const g=cv.getContext('2d'); g.drawImage(bmp,0,0); const px=g.getImageData(0,0,cv.width,cv.height).data;
+      sc={bb,W:cv.width,H:cv.height,px,id:cand.id,lat,lng,date:cand.properties.datetime.slice(0,10)};
+    }
+    const res=segment(sc,lat,lng,sens);
+    setHint(null);
+    if(!res){toast(t('detectFail'),5000);tmpLayer.clearLayers();return;}
+    proposeField(res.ring,{sc,lat,lng,sens,touches:res.touches});
+  }catch(e){setHint(null);toast(t('offline')+' Planetary Computer ('+e.message+')',5000);tmpLayer.clearLayers();}
+}
+function segment(sc,lat,lng,sens){
+  const {W,H,px,bb}=sc; const n=W*H;
+  const toX=x=>bb[0]+(x/W)*(bb[2]-bb[0]), toY=y=>bb[3]-(y/H)*(bb[3]-bb[1]);
+  const sx=Math.round((lng-bb[0])/(bb[2]-bb[0])*W), sy=Math.round((bb[3]-lat)/(bb[3]-bb[1])*H);
+  const A=new Float32Array(n),B=new Float32Array(n),C=new Float32Array(n),ok=new Uint8Array(n);
+  for(let i=0;i<n;i++){A[i]=px[i*4];B[i]=px[i*4+1];C[i]=px[i*4+2];ok[i]=px[i*4+3]>0?1:0;}
+  // light 3x3 smoothing to reduce speckle
+  const sm=arr=>{const o=new Float32Array(n);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let s=0,c=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;s+=arr[yy*W+xx];c++;}o[y*W+x]=s/c;}return o;};
+  const a=sm(A),b=sm(B),c=sm(C);
+  // seed stats 7x7
+  let ma=0,mb=0,mc=0,k=0;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const xx=sx+dx,yy=sy+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const j=yy*W+xx;ma+=a[j];mb+=b[j];mc+=c[j];k++;}
+  ma/=k;mb/=k;mc/=k;
+  const tol=22*sens; // in 0..255 units
+  const inside=j=>ok[j]&&Math.abs(a[j]-ma)<=tol&&Math.abs(b[j]-mb)<=tol*1.2&&Math.abs(c[j]-mc)<=tol*1.4;
+  let m=new Uint8Array(n); for(let j=0;j<n;j++) m[j]=inside(j)?1:0;
+  // morphological opening (erode then dilate), radius 1, to cut thin bridges
+  const morph=(src,er)=>{const o=new Uint8Array(n);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=er?1:0;for(let dy=-1;dy<=1&&(er?v:!v);dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;const s=(xx<0||yy<0||xx>=W||yy>=H)?0:src[yy*W+xx];if(er&&!s){v=0;break;}if(!er&&s){v=1;break;}}o[y*W+x]=v;}return o;};
+  m=morph(morph(m,true),false);
+  // connected component containing seed (search nearest set pixel within 6px)
+  let seed=-1; for(let r=0;r<=6&&seed<0;r++)for(let dy=-r;dy<=r&&seed<0;dy++)for(let dx=-r;dx<=r;dx++){const xx=sx+dx,yy=sy+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;if(m[yy*W+xx]){seed=yy*W+xx;break;}}
+  if(seed<0) return null;
+  const comp=new Uint8Array(n), st=[seed]; comp[seed]=1; let cnt=0, touches=false;
+  while(st.length){const j=st.pop();cnt++;const x=j%W,y=(j/W)|0; if(x===0||y===0||x===W-1||y===H-1) touches=true; const nb=[j-1,j+1,j-W,j+W]; if(x===0)nb[0]=-1; if(x===W-1)nb[1]=-1; for(const q of nb){if(q>=0&&q<n&&m[q]&&!comp[q]){comp[q]=1;st.push(q);}}}
+  if(cnt<40) return null;
+  // fill holes: flood background from border
+  const bg=new Uint8Array(n), s2=[]; for(let x=0;x<W;x++){s2.push(x,(H-1)*W+x);} for(let y=0;y<H;y++){s2.push(y*W,y*W+W-1);}
+  s2.forEach(j=>{if(!comp[j])bg[j]=1;}); const s3=s2.filter(j=>bg[j]);
+  while(s3.length){const j=s3.pop();const x=j%W;const nb=[x>0?j-1:-1,x<W-1?j+1:-1,j-W,j+W];for(const q of nb){if(q>=0&&q<n&&!comp[q]&&!bg[q]){bg[q]=1;s3.push(q);}}}
+  for(let j=0;j<n;j++) if(!bg[j]) comp[j]=1;
+  // Moore-neighbour boundary tracing
+  let start=-1; for(let j=0;j<n;j++) if(comp[j]){start=j;break;}
+  const dirs=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+  const at=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&comp[y*W+x];
+  let cx=start%W, cy=(start/W)|0, d=7, pts=[[cx,cy]], guard=0;
+  const sx0=cx, sy0=cy;
+  do{
+    let found=false;
+    for(let i=0;i<8;i++){const dd=(d+6+i)%8; const nx=cx+dirs[dd][0], ny=cy+dirs[dd][1]; if(at(nx,ny)){cx=nx;cy=ny;d=dd;found=true;break;}}
+    if(!found) break;
+    pts.push([cx,cy]);
+  }while(!(cx===sx0&&cy===sy0)&&++guard<200000);
+  if(pts.length<8) return null;
+  const simp=dp(pts.map(p=>[p[0]+0.5,p[1]+0.5]),1.6);
+  if(simp.length<4) return null;
+  const ring=simp.slice(0,-1).map(p=>[+toX(p[0]).toFixed(6),+toY(p[1]).toFixed(6)]);
+  return {ring,touches};
+}
+function dp(pts,eps){
+  if(pts.length<3) return pts;
+  const keep=new Uint8Array(pts.length); keep[0]=keep[pts.length-1]=1; const st=[[0,pts.length-1]];
+  while(st.length){const [a,b]=st.pop(); let mx=0,ix=-1; const [x1,y1]=pts[a],[x2,y2]=pts[b]; const L2=Math.hypot(x2-x1,y2-y1)||1e-9;
+    for(let i=a+1;i<b;i++){const dd=Math.abs((y2-y1)*pts[i][0]-(x2-x1)*pts[i][1]+x2*y1-y2*x1)/L2; if(dd>mx){mx=dd;ix=i;}}
+    if(mx>eps){keep[ix]=1;st.push([a,ix],[ix,b]);}}
+  return pts.filter((_,i)=>keep[i]);
+}
+
+/* ---------------- propose / save field ---------------- */
+function proposeField(ring,auto){
+  tmpLayer.clearLayers();
+  const poly=L.polygon(ring.map(q=>[q[1],q[0]]),{color:'#C5E15C',weight:3,fillOpacity:.2,dashArray:auto?null:'4 4'}).addTo(tmpLayer);
+  map.fitBounds(poly.getBounds(),{padding:[40,40],maxZoom:16});
+  const area=ringAreaHa(ring);
+  const d=$('#dlg');
+  d.innerHTML=`<h2>${auto?t('detected'):t('save')}</h2>
+   ${auto&&auto.touches?`<p class="alert">${t('tooBig')}</p>`:''}
+   <p>${t('area')}: <b>${fmt(area,1)} ${t('ha')}</b>${auto?` · <span class="mut small">Sentinel-2 ${fdate(auto.sc.date)}</span>`:''}</p>
+   <label class="f">${t('fieldName')}<input id="fName" value="${LANG==='pt'?'Talhão':'Field'} ${S.fields.length+1}"></label>
+   ${auto?`<label class="f">${t('sens')} <input id="fSens" type="range" min="0.4" max="2.2" step="0.1" value="${auto.sens}"></label><button class="btn sm" id="fRedo">${t('redo')}</button>`:''}
+   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="fCan">${t('cancel')}</button><button class="btn pri" id="fOk">${t('save')}</button></div>`;
+  d.querySelector('#fCan').onclick=()=>{d.close();tmpLayer.clearLayers();};
+  if(auto) d.querySelector('#fRedo').onclick=()=>{const s=+d.querySelector('#fSens').value; d.close(); autoDetect(auto.lat,auto.lng,s,auto.sc);};
+  d.querySelector('#fOk').onclick=async()=>{
+    const f={id:uid(),name:d.querySelector('#fName').value.trim()||'Talhão',ring,areaHa:area,created:today(),seasons:[],source:auto?'sentinel2-auto':'manual'};
+    S.fields.push(f); await persist(); d.close(); tmpLayer.clearLayers(); drawFields(); selectField(f.id,false); toast(t('saved'));
+  };
+  d.showModal();
+}
+
+/* ---------------- data menu ---------------- */
+function dataMenu(){
+  const d=$('#dlg');
+  d.innerHTML=`<h2>${t('data')}</h2><p class="mut">${t('backup')}</p><div class="row"><button class="btn pri" id="ex">${t('exportB')}</button><label class="btn">${t('importB')}<input type="file" id="im" accept="application/json" hidden></label></div><p class="mut small" style="margin-top:14px">${t('pro')}</p><div class="row" style="justify-content:flex-end"><button class="btn" id="cl">${t('close')}</button></div>`;
+  d.querySelector('#cl').onclick=()=>d.close();
+  d.querySelector('#ex').onclick=()=>{const b=new Blob([JSON.stringify({app:'turgor',v:1,exported:new Date().toISOString(),...S})],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`turgor-${today()}.json`; a.click();};
+  d.querySelector('#im').onchange=async e=>{const file=e.target.files[0]; if(!file)return; try{const j=JSON.parse(await file.text()); if(!Array.isArray(j.fields)) throw 0; S={fields:j.fields,notes:j.notes||[]}; await persist(); d.close(); sel=null; drawFields(); drawNotes(); render(); toast(t('imported'));}catch(_){toast('JSON?');}};
+  d.showModal();
+}
+
+/* ---------------- wiring ---------------- */
+$('#autoBtn').onclick=()=>{ if(mode==='auto'){stopModes();return;} stopModes(); mode='auto'; $('#autoBtn').classList.add('on'); setHint(`${t('hintAuto')} <div class="row" style="justify-content:center;margin-top:6px"><button class="btn sm" id="hCan2">${t('cancel')}</button></div>`); $('#hCan2').onclick=stopModes; };
+$('#drawBtn').onclick=()=> mode==='draw'?stopModes():startDraw();
+$('#locBtn').onclick=()=>navigator.geolocation.getCurrentPosition(p=>map.setView([p.coords.latitude,p.coords.longitude],15),()=>toast(t('locFail')),{enableHighAccuracy:true,timeout:15000});
+$('#langBtn').onclick=()=>{LANG=LANG==='pt'?'en':'pt'; localStorage.setItem('turgor.lang',LANG); render();};
+$('#menuBtn').onclick=dataMenu;
+$('#search').onsubmit=async e=>{e.preventDefault(); const q=$('#q').value.trim(); if(!q)return;
+  const m=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)\s*$/); if(m){map.setView([+m[1],+m[2]],15);return;}
+  try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=${LANG}`); const j=await r.json(); const x=(j.results||[]).sort((a,b)=>(b.country_code==='BR')-(a.country_code==='BR'))[0]; if(x) map.setView([x.latitude,x.longitude],13); else toast('?');}catch(_){toast(t('offline')+' Open-Meteo');}};
+map.on('moveend',()=>{const c=map.getCenter(); localStorage.setItem('turgor.view',JSON.stringify([c.lat,c.lng,map.getZoom()]));});
+
+(async()=>{
+  await DB.open(); await load();
+  try{const v=JSON.parse(localStorage.getItem('turgor.view')); if(v) map.setView([v[0],v[1]],v[2]);}catch(_){}
+  if(S.fields.length&&!localStorage.getItem('turgor.view')) map.fitBounds(L.polygon(S.fields[0].ring.map(q=>[q[1],q[0]])).getBounds());
+  drawFields(); drawNotes(); render();
+})();
+</script>
+</body>
+</html>

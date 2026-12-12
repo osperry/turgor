@@ -1,0 +1,9 @@
+{
+  "name": "Turgor · App da fazenda",
+  "short_name": "Turgor",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0A1810",
+  "theme_color": "#0A1810",
+  "icons": [{ "src": "../assets/favicon.png", "sizes": "any", "type": "image/png" }]
+}
